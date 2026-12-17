@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import zlib from 'node:zlib';
 import { readProjectFile, readHtml, extractStyle, extractScript, extractJsonLd } from './helpers.mjs';
 
 test('Phase 1: Foundation markup, fonts, tokens, light/dark themes, and focus styles', () => {
@@ -198,4 +199,40 @@ test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-
   assert.match(html, /<footer\s+id="site-footer"[\s\S]*Shreeji Timber Mart/);
 
   assert.match(css, /\.endgrain-ornament\s*\{[^}]*repeating-radial-gradient/);
+});
+
+test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-only keyframes, and byte budget', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+
+  const orderedSelectors = [
+    '<header id="site-nav"',
+    '<section id="hero"',
+    '<section id="about"',
+    '<section id="why"',
+    '<section id="how-we-work"',
+    '<section id="leadership"',
+    '<section id="contact"',
+    '<footer id="site-footer"'
+  ];
+  let prevIndex = -1;
+  for (const marker of orderedSelectors) {
+    const idx = html.indexOf(marker);
+    assert.ok(idx > prevIndex, `Expected ${marker} to appear after previous sequential section`);
+    prevIndex = idx;
+  }
+
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(css, /\.beam,\s*\.marquee-track,\s*\.js \.hero-copy > \*\s*\{\s*animation:\s*none/s);
+
+  const keyframesBlocks = [...css.matchAll(/@keyframes\s+[\w-]+\s*\{([\s\S]*?)\n\s*\}/g)];
+  assert.ok(keyframesBlocks.length >= 3, 'Expected hero, beam, and marquee keyframes');
+  for (const [, body] of keyframesBlocks) {
+    assert.doesNotMatch(body, /\b(width|height|top|left|margin|padding)\s*:/, 'Keyframes must animate only transform/opacity');
+  }
+
+  const byteSize = Buffer.byteLength(html, 'utf8');
+  assert.ok(byteSize <= 52 * 1024, `index.html size ${byteSize} exceeds 52 KB budget`);
+  const gzipSize = zlib.gzipSync(html).length;
+  assert.ok(gzipSize <= 14 * 1024, `index.html gzipped size ${gzipSize} exceeds 14 KB budget`);
 });

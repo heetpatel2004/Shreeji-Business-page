@@ -492,6 +492,7 @@
     }
     .js .species-card.reveal.is-visible {
       transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform 0.28s var(--ease-out), opacity 0.6s var(--ease-out);
     }
     .swatch {
       height: 88px;
@@ -756,6 +757,7 @@
     .contact-copy { position: relative; z-index: 1; display: grid; gap: 1rem; align-content: start; }
     .contact-copy h2 { font-size: clamp(1.85rem, 3.6vw, 2.8rem); }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.35rem; }
+    .contact-card .btn--secondary { background: var(--surface-elevated); }
     .contact-details {
       position: relative;
       z-index: 1;
@@ -811,7 +813,14 @@
     }
 
     /* ANCHOR:CSS_COMPONENTS */
-    /* ANCHOR:CSS_RESPONSIVE */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .beam, .marquee-track, .js .hero-copy > * { animation: none; }
+      .beam { transform: rotateX(-16deg) rotateY(-28deg); }
+      .btn, .species-card, .js .species-card.reveal.is-visible, .beam-tilt, .js .reveal, .process-step, .plank { transition: none; }
+      .plank-stage { --p: 0.45 !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -900,7 +909,7 @@
         </div>
       </div>
 
-      <div class="marquee-band" aria-label="Available timber and services">
+      <div class="marquee-band" role="region" aria-label="Available timber and services">
         <div class="marquee-track">
           <div class="marquee-group">
             <span>Saag (Teak)</span><span class="marquee-dot" aria-hidden="true">/</span>
@@ -1173,7 +1182,7 @@
           const rect = plankSection.getBoundingClientRect();
           const scrollable = plankSection.offsetHeight - window.innerHeight;
           const p = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
-          plankStage.style.setProperty('--p', p.toFixed(4));
+          if (!prefersReducedMotion) plankStage.style.setProperty('--p', p.toFixed(4));
           const activeIdx = p >= 0.67 ? 2 : p >= 0.34 ? 1 : 0;
           stepEls.forEach((step, idx) => {
             const active = idx === activeIdx;
