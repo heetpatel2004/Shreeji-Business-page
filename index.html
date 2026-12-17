@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shreeji Timber Mart — Timber Supplier Unad, Gujarat</title>
+  <!-- ANCHOR:HEAD_META -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23231710'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23E09346' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23E09346' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23E09346'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ANCHOR:CSS_TOKENS */
+    :root {
+      --bg: #F4F1EA;
+      --surface: #EAE3D5;
+      --surface-elevated: #FFFFFF;
+      --ink: #231710;
+      --ink-muted: #574437;
+      --amber: #B86B23;
+      --amber-ink: #8C4710;
+      --green: #1E4D38;
+      --green-hover: #163B2B;
+      --border: rgba(35, 23, 16, 0.14);
+      --shadow-color: rgba(35, 23, 16, 0.22);
+      --wood-light: #C68642;
+      --wood-mid: #8D5524;
+      --wood-dark: #4B2E16;
+      --ring-light: #DDA35D;
+      --ring-mid: #9D622D;
+      --ring-dark: #5B3719;
+      --font-display: 'Archivo', system-ui, -apple-system, sans-serif;
+      --font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --nav-h: 68px;
+      --scroll-progress: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #18110C;
+        --surface: #241A13;
+        --surface-elevated: #2F231A;
+        --ink: #F2EDE4;
+        --ink-muted: #C8BCB0;
+        --amber: #E09346;
+        --amber-ink: #E09346;
+        --green: #246345;
+        --green-hover: #2D7A56;
+        --border: rgba(242, 237, 228, 0.14);
+        --shadow-color: rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    /* ANCHOR:CSS_BASE */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-stretch: 112%;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    p { margin: 0; }
+    a { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 200;
+      padding: 0.75rem 1rem;
+      background: var(--green);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; border-radius: var(--radius-sm); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      transition: transform 0.25s var(--ease-out), background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary { background: var(--green); color: #FFFFFF; }
+    .btn--primary:hover { background: var(--green-hover); }
+    .btn--secondary { border-color: var(--border); background: var(--surface); color: var(--ink); }
+    .btn--secondary:hover { border-color: var(--amber); }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--amber-ink);
+    }
+
+    .band { padding-block: clamp(3.5rem, 8vw, 6.25rem); }
+
+    .section-head {
+      display: grid;
+      gap: 0.65rem;
+      max-width: 44rem;
+      margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+    }
+    .section-head h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); }
+    .section-head p { color: var(--ink-muted); font-size: clamp(1rem, 1.4vw, 1.125rem); }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ANCHOR:CSS_COMPONENTS */
+    /* ANCHOR:CSS_RESPONSIVE */
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- ANCHOR:HEADER -->
+  <header id="site-nav"></header>
+
+  <main id="main-content">
+    <!-- ANCHOR:MAIN_SECTIONS -->
+  </main>
+
+  <!-- ANCHOR:FOOTER -->
+  <footer id="site-footer"></footer>
+
+  <script>
+    (() => {
+      'use strict';
+      // ANCHOR:JS_STATE
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+
+      // ANCHOR:JS_HELPERS
+      // ANCHOR:JS_INIT
+    })();
+  </script>
+</body>
+</html>
