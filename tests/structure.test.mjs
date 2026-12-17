@@ -100,6 +100,8 @@ test('Phase 6: About Us overview, yard stats, and seamless species marquee insid
   assert.match(html, /<section\s+id="about"/);
   assert.match(html, /class="[^"]*\babout-grid\b[^"]*"/);
   assert.match(html, /class="about-stats"/);
+  assert.match(html, /Direct Order Transport/);
+  assert.match(html, /All Load Sizes Covered/);
   assert.match(html, /class="marquee-band"/);
   const groups = html.match(/class="marquee-group"/g) || [];
   assert.equal(groups.length, 2, 'Marquee requires two identical tracks for seamless loop');
