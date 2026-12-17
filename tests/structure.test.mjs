@@ -79,3 +79,15 @@ test('Phase 4: 6-face CSS 3D beam with grain/end-grain textures, spin keyframes,
   assert.match(css, /@keyframes beam-spin/);
   assert.match(css, /--beam-w:\s*170px/);
 });
+
+test('Phase 5: Hero stage mouse tilt helper gated on fine pointer and reduced motion', () => {
+  const html = readHtml();
+  const js = extractScript(html);
+
+  assert.match(js, /function attachTilt\(triggerEl,\s*targetEl,\s*maxDeg\)/);
+  assert.match(js, /if\s*\(prefersReducedMotion\s*\|\|\s*!isFinePointer\s*\|\|\s*!triggerEl\s*\|\|\s*!targetEl\)\s*return/);
+  assert.match(js, /--tilt-x/);
+  assert.match(js, /--tilt-y/);
+  assert.match(js, /mouseleave/);
+  assert.match(js, /attachTilt\(document\.querySelector\('\.hero-stage'\),\s*document\.querySelector\('\.beam-tilt'\),\s*12\)/);
+});

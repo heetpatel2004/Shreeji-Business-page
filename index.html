@@ -474,6 +474,24 @@
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isFinePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
 
+      function attachTilt(triggerEl, targetEl, maxDeg) {
+        if (prefersReducedMotion || !isFinePointer || !triggerEl || !targetEl) return;
+
+        triggerEl.addEventListener('mousemove', (event) => {
+          const rect = triggerEl.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = (event.clientX - rect.left) / rect.width - 0.5;
+          const ny = (event.clientY - rect.top) / rect.height - 0.5;
+          targetEl.style.setProperty('--tilt-x', `${(-ny * maxDeg * 2).toFixed(2)}deg`);
+          targetEl.style.setProperty('--tilt-y', `${(nx * maxDeg * 2).toFixed(2)}deg`);
+        });
+
+        triggerEl.addEventListener('mouseleave', () => {
+          targetEl.style.setProperty('--tilt-x', '0deg');
+          targetEl.style.setProperty('--tilt-y', '0deg');
+        });
+      }
+
       // ANCHOR:JS_HELPERS
       const navEl = document.getElementById('site-nav');
       let ticking = false;
@@ -498,6 +516,7 @@
 
       window.addEventListener('scroll', onScroll, { passive: true });
       updateScrollState();
+      attachTilt(document.querySelector('.hero-stage'), document.querySelector('.beam-tilt'), 12);
       // ANCHOR:JS_INIT
     })();
   </script>
