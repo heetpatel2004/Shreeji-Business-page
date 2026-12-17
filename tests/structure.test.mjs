@@ -48,3 +48,18 @@ test('Phase 2: Header sticky nav, sequential anchors, progress bar scaleX, and s
   assert.match(js, /\{\s*passive:\s*true\s*\}/);
   assert.match(js, /requestAnimationFrame\(updateScrollState\)/);
 });
+
+test('Phase 3: Hero headline, dual CTAs, load-in animation, ambient glow, and single-screen height', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+
+  assert.match(html, /<section\s+id="hero"/);
+  assert.match(html, /<h1\b[^>]*>[\s\S]*Unad[\s\S]*<\/h1>/i);
+  assert.match(html, /class="btn btn--primary"[^>]*href="#contact"/);
+  assert.match(html, /class="btn btn--secondary"[^>]*href="#about"/);
+  assert.match(html, /class="hero-stage"/);
+
+  assert.match(css, /#hero\s*\{[^}]*min-height:\s*calc\(100svh - var\(--nav-h\)\)/);
+  assert.match(css, /\.hero-glow\b/);
+  assert.match(css, /@keyframes hero-rise/);
+});

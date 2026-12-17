@@ -232,6 +232,72 @@
       .brand { font-size: 0.94rem; }
     }
 
+    /* === HERO === */
+    #hero {
+      position: relative;
+      min-height: calc(100svh - var(--nav-h));
+      display: grid;
+      align-items: center;
+      padding-block: clamp(2rem, 5vh, 4rem);
+      overflow: clip;
+    }
+    .hero-glow {
+      position: absolute;
+      inset: -15% -10% auto auto;
+      width: min(620px, 90vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--amber) 24%, transparent) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+    .hero-copy { display: grid; gap: 1.15rem; }
+    .hero-copy h1 { font-size: clamp(2.2rem, 5.2vw, 4.1rem); }
+    .hero-lead {
+      max-width: 34rem;
+      color: var(--ink-muted);
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.35rem; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding-top: 0.5rem;
+    }
+    .hero-stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 290px;
+      perspective: 1100px;
+    }
+    .js .hero-copy > * {
+      animation: hero-rise 0.7s var(--ease-out) both;
+    }
+    .js .hero-copy > *:nth-child(2) { animation-delay: 0.08s; }
+    .js .hero-copy > *:nth-child(3) { animation-delay: 0.16s; }
+    .js .hero-copy > *:nth-child(4) { animation-delay: 0.24s; }
+    .js .hero-copy > *:nth-child(5) { animation-delay: 0.32s; }
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: left; gap: 1.5rem; }
+      .hero-stage { min-height: 200px; }
+    }
+
     /* ANCHOR:CSS_COMPONENTS */
     /* ANCHOR:CSS_RESPONSIVE */
   </style>
@@ -265,6 +331,29 @@
   </header>
 
   <main id="main-content">
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Shreeji Timber Mart · Unad, Gujarat</p>
+          <h1 id="hero-title">Seasoned Timber &amp; Cut-to-Size Wood from Unad.</h1>
+          <p class="hero-lead">Reliable Neem, Babul, Mango, Saag, and structural plywood stocked dry, sawn accurately, and dispatched straight to your site.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#contact">Request Quote</a>
+            <a class="btn btn--secondary" href="#about">About Our Yard</a>
+          </div>
+          <p class="hero-meta">
+            <span>Seasoned yard stock</span>
+            <span>Custom saw sizing</span>
+            <span data-placeholder="client">20+ years serving North Gujarat</span>
+          </p>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <!-- ANCHOR:HERO_BEAM -->
+        </div>
+      </div>
+    </section>
+
     <!-- ANCHOR:MAIN_SECTIONS -->
   </main>
 
