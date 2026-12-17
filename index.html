@@ -152,6 +152,86 @@
       transform: none;
     }
 
+    /* === HEADER & PROGRESS BAR === */
+    #site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s var(--ease-out);
+    }
+    #site-nav::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.25s var(--ease-out);
+    }
+    #site-nav.is-scrolled { border-bottom-color: var(--border); }
+    #site-nav.is-scrolled::before { opacity: 1; }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: min(1200px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .brand-mark { width: 28px; height: 28px; flex: none; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { min-height: 38px; padding: 0.5rem 1rem; font-size: 0.88rem; white-space: nowrap; }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 120;
+      background: var(--amber);
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-progress));
+      pointer-events: none;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .brand { font-size: 0.94rem; }
+    }
+
     /* ANCHOR:CSS_COMPONENTS */
     /* ANCHOR:CSS_RESPONSIVE */
   </style>
@@ -160,7 +240,29 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- ANCHOR:HEADER -->
-  <header id="site-nav"></header>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <header id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#main-content">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="currentColor" opacity="0.1"/>
+          <circle cx="16" cy="16" r="10" fill="none" stroke="var(--amber)" stroke-width="2.4"/>
+          <circle cx="16" cy="16" r="5" fill="none" stroke="var(--amber)" stroke-width="2"/>
+          <circle cx="16" cy="16" r="1.8" fill="var(--amber)"/>
+        </svg>
+        <span>Shreeji Timber Mart</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#how-we-work">How We Work</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary nav-cta" href="#contact">Get a quote</a>
+    </div>
+  </header>
 
   <main id="main-content">
     <!-- ANCHOR:MAIN_SECTIONS -->
@@ -177,6 +279,29 @@
       const isFinePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
 
       // ANCHOR:JS_HELPERS
+      const navEl = document.getElementById('site-nav');
+      let ticking = false;
+
+      // ANCHOR:JS_SCROLL_HOOKS
+
+      function updateScrollState() {
+        ticking = false;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+        if (navEl) navEl.classList.toggle('is-scrolled', window.scrollY > 24);
+        // ANCHOR:JS_SCROLL_TICK
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateScrollState);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      updateScrollState();
       // ANCHOR:JS_INIT
     })();
   </script>

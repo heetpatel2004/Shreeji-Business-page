@@ -29,3 +29,22 @@ test('Phase 1: Foundation markup, fonts, tokens, light/dark themes, and focus st
   assert.match(css, /@media\s*\(prefers-color-scheme:\s*dark\)/);
   assert.match(css, /:focus-visible\s*\{[^}]*outline:/);
 });
+
+test('Phase 2: Header sticky nav, sequential anchors, progress bar scaleX, and single passive scroll handler', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+  const js = extractScript(html);
+
+  assert.match(html, /id="scroll-progress"/);
+  assert.match(html, /<nav\s+aria-label="Primary"/);
+  assert.match(html, /href="#about"[\s\S]*href="#why"[\s\S]*href="#how-we-work"[\s\S]*href="#leadership"/);
+  assert.match(html, /href="#contact"[^>]*>Get a quote</i);
+
+  assert.match(css, /\.scroll-progress\s*\{[^}]*scaleX\(var\(--scroll-progress\)\)/);
+  assert.match(css, /#site-nav\.is-scrolled::before/);
+
+  const scrollListeners = js.match(/addEventListener\(['"]scroll['"]/g) || [];
+  assert.equal(scrollListeners.length, 1, 'Expected exactly one scroll listener');
+  assert.match(js, /\{\s*passive:\s*true\s*\}/);
+  assert.match(js, /requestAnimationFrame\(updateScrollState\)/);
+});
