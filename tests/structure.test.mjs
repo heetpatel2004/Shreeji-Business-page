@@ -63,3 +63,19 @@ test('Phase 3: Hero headline, dual CTAs, load-in animation, ambient glow, and si
   assert.match(css, /\.hero-glow\b/);
   assert.match(css, /@keyframes hero-rise/);
 });
+
+test('Phase 4: 6-face CSS 3D beam with grain/end-grain textures, spin keyframes, shadow, and mobile scaling', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+
+  const faces = html.match(/class="beam-face beam-face--(front|back|top|bottom|left|right)"/g) || [];
+  assert.equal(faces.length, 6, 'Expected 6 distinct 3D beam faces');
+  assert.match(html, /class="beam-tilt"/);
+  assert.match(html, /class="beam-shadow"/);
+
+  assert.match(css, /transform-style:\s*preserve-3d/);
+  assert.match(css, /backface-visibility:\s*hidden/);
+  assert.match(css, /repeating-radial-gradient/);
+  assert.match(css, /@keyframes beam-spin/);
+  assert.match(css, /--beam-w:\s*170px/);
+});

@@ -298,6 +298,103 @@
       .hero-stage { min-height: 200px; }
     }
 
+    /* === 3D TIMBER BEAM === */
+    .hero-stage {
+      --beam-w: 256px;
+      --beam-h: 82px;
+      --beam-d: 82px;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+    }
+    .beam-tilt {
+      transform-style: preserve-3d;
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition: transform 0.35s var(--ease-out);
+    }
+    .beam {
+      position: relative;
+      width: var(--beam-w);
+      height: var(--beam-h);
+      transform-style: preserve-3d;
+      animation: beam-spin 18s linear infinite;
+    }
+    .beam-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 2px;
+      background-color: var(--wood-mid);
+      background-image:
+        repeating-linear-gradient(
+          3deg,
+          transparent 0 6px,
+          rgba(35, 23, 16, 0.18) 6px 8px,
+          transparent 8px 15px,
+          rgba(255, 224, 178, 0.08) 15px 17px
+        ),
+        linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 55%, var(--wood-dark) 100%);
+      box-shadow: inset 0 0 0 1px rgba(35, 23, 16, 0.25);
+    }
+    .beam-face--front { transform: rotateY(0deg) translateZ(calc(var(--beam-d) / 2)); }
+    .beam-face--back {
+      transform: rotateY(180deg) translateZ(calc(var(--beam-d) / 2));
+      filter: brightness(0.86);
+    }
+    .beam-face--top {
+      height: var(--beam-d);
+      top: calc((var(--beam-h) - var(--beam-d)) / 2);
+      transform: rotateX(90deg) translateZ(calc(var(--beam-h) / 2));
+      filter: brightness(1.1);
+    }
+    .beam-face--bottom {
+      height: var(--beam-d);
+      top: calc((var(--beam-h) - var(--beam-d)) / 2);
+      transform: rotateX(-90deg) translateZ(calc(var(--beam-h) / 2));
+      filter: brightness(0.72);
+    }
+    .beam-face--right,
+    .beam-face--left {
+      width: var(--beam-d);
+      left: calc((var(--beam-w) - var(--beam-d)) / 2);
+      background-color: var(--ring-mid);
+      background-image:
+        repeating-radial-gradient(
+          circle at 58% 44%,
+          var(--ring-light) 0 3px,
+          var(--ring-mid) 3px 6px,
+          var(--ring-dark) 6px 8px
+        );
+    }
+    .beam-face--right {
+      transform: rotateY(90deg) translateZ(calc(var(--beam-w) / 2));
+      filter: brightness(1.04);
+    }
+    .beam-face--left {
+      transform: rotateY(-90deg) translateZ(calc(var(--beam-w) / 2));
+      filter: brightness(0.82);
+    }
+    .beam-shadow {
+      width: calc(var(--beam-w) * 0.92);
+      height: 26px;
+      margin-top: 2.2rem;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, var(--shadow-color) 0%, transparent 72%);
+      transform: scaleX(1.04);
+    }
+    @keyframes beam-spin {
+      0%   { transform: rotateX(-16deg) rotateY(0deg) rotateZ(-4deg); }
+      50%  { transform: rotateX(10deg) rotateY(180deg) rotateZ(4deg); }
+      100% { transform: rotateX(-16deg) rotateY(360deg) rotateZ(-4deg); }
+    }
+    @media (max-width: 860px) {
+      .hero-stage {
+        --beam-w: 170px;
+        --beam-h: 58px;
+        --beam-d: 58px;
+      }
+      .beam-shadow { margin-top: 1.4rem; height: 20px; }
+    }
+
     /* ANCHOR:CSS_COMPONENTS */
     /* ANCHOR:CSS_RESPONSIVE */
   </style>
@@ -349,7 +446,17 @@
           </p>
         </div>
         <div class="hero-stage" aria-hidden="true">
-          <!-- ANCHOR:HERO_BEAM -->
+          <div class="beam-tilt">
+            <div class="beam">
+              <div class="beam-face beam-face--front"></div>
+              <div class="beam-face beam-face--back"></div>
+              <div class="beam-face beam-face--top"></div>
+              <div class="beam-face beam-face--bottom"></div>
+              <div class="beam-face beam-face--right"></div>
+              <div class="beam-face beam-face--left"></div>
+            </div>
+          </div>
+          <div class="beam-shadow"></div>
         </div>
       </div>
     </section>
