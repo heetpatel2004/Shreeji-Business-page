@@ -395,6 +395,72 @@
       .beam-shadow { margin-top: 1.4rem; height: 20px; }
     }
 
+    /* === ABOUT US & MARQUEE === */
+    #about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: start;
+      margin-bottom: 2.25rem;
+    }
+    .about-copy { display: grid; gap: 0.9rem; }
+    .about-copy h2 { font-size: clamp(1.9rem, 3.6vw, 2.95rem); }
+    .about-copy p { color: var(--ink-muted); font-size: clamp(0.98rem, 1.3vw, 1.08rem); }
+    .about-stats {
+      display: grid;
+      gap: 0.85rem;
+    }
+    .about-stat {
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .about-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      color: var(--amber-ink);
+    }
+    .about-stat span { font-size: 0.9rem; color: var(--ink-muted); }
+
+    .marquee-band {
+      overflow: hidden;
+      border-block: 1px solid var(--border);
+      background: var(--bg);
+      padding-block: 0.85rem;
+      margin-bottom: 2.25rem;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 26s linear infinite;
+    }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      padding-right: 1.75rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .marquee-dot { color: var(--amber); }
+    @keyframes marquee-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
     /* ANCHOR:CSS_COMPONENTS */
     /* ANCHOR:CSS_RESPONSIVE */
   </style>
@@ -459,6 +525,54 @@
           <div class="beam-shadow"></div>
         </div>
       </div>
+    </section>
+
+    <section id="about" class="band" aria-labelledby="about-title">
+      <div class="container about-grid reveal">
+        <div class="about-copy">
+          <p class="eyebrow">About Us</p>
+          <h2 id="about-title">Rooted in Unad, supplying timber that builds to last.</h2>
+          <p data-placeholder="client">Shreeji Timber Mart is a family-led timber yard in Unad, Gujarat serving local contractors, furniture makers, and homeowners with carefully seasoned hardwood and graded plywood.</p>
+          <p>Every beam, batten, and plank is graded by moisture and grain before sawing so crews receive straight, workable lumber without costly site delays.</p>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <strong>Unad, Gujarat</strong>
+            <span>Central timber yard &amp; sawmilling floor</span>
+          </div>
+          <div class="about-stat">
+            <strong>5-Leader Team</strong>
+            <span>Direct yard oversight from grading to dispatch</span>
+          </div>
+          <div class="about-stat">
+            <strong data-placeholder="client">50 km+ Radius</strong>
+            <span>Scheduled tractor &amp; tempo delivery to active sites</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee-band" aria-label="Available timber and services">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Saag (Teak)</span><span class="marquee-dot" aria-hidden="true">/</span>
+            <span>Neem</span><span class="marquee-dot" aria-hidden="true">/</span>
+            <span>Babul</span><span class="marquee-dot" aria-hidden="true">/</span>
+            <span>Mango</span><span class="marquee-dot" aria-hidden="true">/</span>
+            <span>Commercial Plywood</span><span class="marquee-dot" aria-hidden="true">/</span>
+            <span>Cut to Size · Unad</span><span class="marquee-dot" aria-hidden="true">/</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>Saag (Teak)</span><span class="marquee-dot">/</span>
+            <span>Neem</span><span class="marquee-dot">/</span>
+            <span>Babul</span><span class="marquee-dot">/</span>
+            <span>Mango</span><span class="marquee-dot">/</span>
+            <span>Commercial Plywood</span><span class="marquee-dot">/</span>
+            <span>Cut to Size · Unad</span><span class="marquee-dot">/</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANCHOR:ABOUT_SPECIES -->
     </section>
 
     <!-- ANCHOR:MAIN_SECTIONS -->

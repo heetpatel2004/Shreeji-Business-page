@@ -91,3 +91,19 @@ test('Phase 5: Hero stage mouse tilt helper gated on fine pointer and reduced mo
   assert.match(js, /mouseleave/);
   assert.match(js, /attachTilt\(document\.querySelector\('\.hero-stage'\),\s*document\.querySelector\('\.beam-tilt'\),\s*12\)/);
 });
+
+test('Phase 6: About Us overview, yard stats, and seamless species marquee inside #about', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+
+  assert.match(html, /<section\s+id="about"/);
+  assert.match(html, /class="[^"]*\babout-grid\b[^"]*"/);
+  assert.match(html, /class="about-stats"/);
+  assert.match(html, /class="marquee-band"/);
+  const groups = html.match(/class="marquee-group"/g) || [];
+  assert.equal(groups.length, 2, 'Marquee requires two identical tracks for seamless loop');
+  assert.match(html, /class="marquee-group"[^>]*aria-hidden="true"/);
+
+  assert.match(css, /@keyframes marquee-scroll/);
+  assert.match(css, /translate3d\(-50%,\s*0,\s*0\)/);
+});
