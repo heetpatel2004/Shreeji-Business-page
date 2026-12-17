@@ -166,3 +166,22 @@ test('Phase 9: How We Work 230vh pinned plank stack with 5 planks driven by --p 
   assert.match(js, /0\.34/);
   assert.match(js, /0\.67/);
 });
+
+test('Phase 10: Our Leadership section with 5 balanced leader cards (1 featured lead + 4 partners)', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+
+  const sectionMatch = html.match(/<section\s+id="leadership"[\s\S]*?<\/section>/);
+  assert.ok(sectionMatch, 'Expected #leadership section');
+  const secHtml = sectionMatch[0];
+
+  const cards = secHtml.match(/class="leader-card[^"]*reveal"/g) || [];
+  assert.equal(cards.length, 5, 'Expected exactly 5 leadership cards');
+  assert.match(secHtml, /class="leader-card leader-card--lead reveal"/);
+
+  const avatars = secHtml.match(/class="leader-avatar"/g) || [];
+  assert.equal(avatars.length, 5, 'Expected 5 leader avatars');
+
+  assert.match(css, /\.leadership-grid\s*\{[^}]*grid-template-columns:\s*repeat\(4,/);
+  assert.match(css, /\.leader-card--lead\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/);
+});

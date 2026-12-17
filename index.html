@@ -673,6 +673,74 @@
       .plank { height: 30px; }
     }
 
+    /* === OUR LEADERSHIP (5 MEMBERS: 1 FEATURED + 4 PARTNERS) === */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .leader-card {
+      display: grid;
+      gap: 0.9rem;
+      align-content: start;
+      padding: 1.3rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .leader-card--lead {
+      grid-column: 1 / -1;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1.25rem 1.75rem;
+      padding: 1.65rem;
+      background: var(--surface);
+    }
+    .leader-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      border: 3px solid var(--amber);
+      background:
+        repeating-radial-gradient(
+          circle at 46% 44%,
+          var(--ring-mid) 0 4px,
+          var(--ring-dark) 4px 8px
+        );
+      flex: none;
+    }
+    .leader-card--lead .leader-avatar {
+      width: 84px;
+      height: 84px;
+      font-size: 1.35rem;
+    }
+    .leader-info { display: grid; gap: 0.35rem; }
+    .leader-role {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--amber-ink);
+    }
+    .leader-info h3 { font-size: 1.18rem; }
+    .leader-card--lead .leader-info h3 { font-size: 1.42rem; }
+    .leader-info p { font-size: 0.92rem; color: var(--ink-muted); }
+
+    @media (max-width: 1024px) {
+      .leadership-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .leadership-grid { grid-template-columns: 1fr; }
+      .leader-card--lead { grid-template-columns: 1fr; align-items: start; }
+    }
+
     /* ANCHOR:CSS_COMPONENTS */
     /* ANCHOR:CSS_RESPONSIVE */
   </style>
@@ -894,6 +962,58 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="band" aria-labelledby="leadership-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our Leadership</p>
+          <h2 id="leadership-title">Five leaders guiding every lot from yard to site.</h2>
+          <p>Hands-on leadership across timber procurement, sawmilling precision, contractor quotes, and on-time site delivery.</p>
+        </div>
+        <div class="leadership-grid">
+          <article class="leader-card leader-card--lead reveal">
+            <div class="leader-avatar" aria-hidden="true" data-placeholder="client">L1</div>
+            <div class="leader-info">
+              <span class="leader-role" data-placeholder="client">Founder &amp; Managing Partner</span>
+              <h3 data-placeholder="client">Leadership Member 1</h3>
+              <p data-placeholder="client">Guides yard strategy, long-standing sawmill partnerships, and quality assurance for major commercial and residential orders across North Gujarat.</p>
+            </div>
+          </article>
+          <article class="leader-card reveal">
+            <div class="leader-avatar" aria-hidden="true" data-placeholder="client">L2</div>
+            <div class="leader-info">
+              <span class="leader-role" data-placeholder="client">Timber Procurement Lead</span>
+              <h3 data-placeholder="client">Leadership Member 2</h3>
+              <p data-placeholder="client">Sources seasoned Saag, Neem, Babul, and Mango logs vetted for grain density and moisture stability.</p>
+            </div>
+          </article>
+          <article class="leader-card reveal">
+            <div class="leader-avatar" aria-hidden="true" data-placeholder="client">L3</div>
+            <div class="leader-info">
+              <span class="leader-role" data-placeholder="client">Sawmilling &amp; Sizing Head</span>
+              <h3 data-placeholder="client">Leadership Member 3</h3>
+              <p data-placeholder="client">Oversees band-saw accuracy, custom section sizing, and minimal-waste cut plans for carpenters.</p>
+            </div>
+          </article>
+          <article class="leader-card reveal">
+            <div class="leader-avatar" aria-hidden="true" data-placeholder="client">L4</div>
+            <div class="leader-info">
+              <span class="leader-role" data-placeholder="client">Sales &amp; Builder Relations</span>
+              <h3 data-placeholder="client">Leadership Member 4</h3>
+              <p data-placeholder="client">Handles contractor estimations, plywood sheet schedules, and transparent per-CFT quoting.</p>
+            </div>
+          </article>
+          <article class="leader-card reveal">
+            <div class="leader-avatar" aria-hidden="true" data-placeholder="client">L5</div>
+            <div class="leader-info">
+              <span class="leader-role" data-placeholder="client">Yard Dispatch &amp; Logistics</span>
+              <h3 data-placeholder="client">Leadership Member 5</h3>
+              <p data-placeholder="client">Coordinates loading, bundling, and on-time delivery from our Unad yard to active project sites.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
