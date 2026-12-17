@@ -132,3 +132,17 @@ test('Phase 7: 4 species cards (Saag, Neem, Babul, Mango), Plywood note, swatche
   assert.match(js, /IntersectionObserver/);
   assert.match(js, /querySelectorAll\('\[data-tilt\]'\)/);
 });
+
+test('Phase 8: Why Choose Us section placed after About Us with 4 inline SVG icon pillars', () => {
+  const html = readHtml();
+  assert.match(html, /<section\s+id="why"/);
+  const whyCards = html.match(/class="why-card reveal"/g) || [];
+  assert.equal(whyCards.length, 4, 'Expected 4 why-choose-us cards');
+
+  for (const pillar of ['Seasoned Stock', 'Cut to Size', 'Reliable Delivery', 'Fair Pricing']) {
+    assert.ok(html.includes(pillar), `Missing pillar: ${pillar}`);
+  }
+  const icons = html.match(/class="why-icon"[^>]*viewBox="0 0 24 24"/g) || [];
+  assert.equal(icons.length, 4, 'Expected 4 crisp 24x24 inline SVG icons');
+  assert.ok(html.indexOf('id="about"') < html.indexOf('id="why"'), '#why must follow #about');
+});

@@ -555,6 +555,45 @@
       .species-grid { grid-template-columns: 1fr; }
     }
 
+    /* === WHY CHOOSE US === */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .why-card {
+      display: grid;
+      gap: 0.75rem;
+      align-content: start;
+      padding: 1.35rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .why-icon {
+      width: 32px;
+      height: 32px;
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--green) 14%, transparent);
+      color: var(--green);
+    }
+    .why-card h3 { font-size: 1.12rem; }
+    .why-card p { font-size: 0.93rem; color: var(--ink-muted); }
+
+    @media (prefers-color-scheme: dark) {
+      .why-icon {
+        background: color-mix(in srgb, var(--amber) 18%, transparent);
+        color: var(--amber);
+      }
+    }
+    @media (max-width: 1024px) {
+      .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+
     /* ANCHOR:CSS_COMPONENTS */
     /* ANCHOR:CSS_RESPONSIVE */
   </style>
@@ -703,6 +742,45 @@
             <p>MR, BWR, and shuttering sheets in standard thicknesses, cut to sheet lists on request.</p>
           </div>
           <a class="btn btn--secondary" href="#contact">Ask for Sheet Sizes</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" class="band" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why Choose Us</p>
+          <h2 id="why-title">Dependable wood without site delays.</h2>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>
+            </svg>
+            <h3>Seasoned Stock</h3>
+            <p>Dry, stabilized lots stored under cover to minimize warping and shrinkage on site.</p>
+          </article>
+          <article class="why-card reveal">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 17h18M5 17l4-9 3 4 4-6 3 11"/>
+            </svg>
+            <h3>Cut to Size</h3>
+            <p>Sawed cleanly to your carpenter or contractor measurement list before dispatch.</p>
+          </article>
+          <article class="why-card reveal">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>
+            </svg>
+            <h3>Reliable Delivery</h3>
+            <p>Timely dispatch from Unad so crews never wait idle for frames, rafters, or ply.</p>
+          </article>
+          <article class="why-card reveal">
+            <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 2.6 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3"/>
+            </svg>
+            <h3>Fair Pricing</h3>
+            <p>Clear per-CFT and sheet rates directly from the yard with transparent grade selection.</p>
+          </article>
         </div>
       </div>
     </section>
