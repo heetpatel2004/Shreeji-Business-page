@@ -236,3 +236,33 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
   const gzipSize = zlib.gzipSync(html).length;
   assert.ok(gzipSize <= 14 * 1024, `index.html gzipped size ${gzipSize} exceeds 14 KB budget`);
 });
+
+test('Phase 13: Real content swap gate incl. 5 leaders (enforced when REQUIRE_LIVE_CONTENT=1)', (t) => {
+  if (process.env.REQUIRE_LIVE_CONTENT !== '1') {
+    t.skip('Skipped until client content from PRD §6 is swapped in Phase 13');
+    return;
+  }
+
+  const html = readHtml();
+  assert.doesNotMatch(html, /data-placeholder="client"/, 'Placeholder client attributes remain');
+  assert.doesNotMatch(html, /Leadership Member [1-5]/, 'Placeholder leader names remain');
+  assert.doesNotMatch(html, /98000[\s-]*00000|9800000000/, 'Placeholder phone number remains');
+  assert.doesNotMatch(html, /\.example\b/, 'Placeholder .example domain remains');
+
+  const assetsDir = path.join(process.cwd(), 'assets');
+  if (fs.existsSync(assetsDir)) {
+    for (const file of fs.readdirSync(assetsDir)) {
+      if (file.endsWith('.webp')) {
+        const bytes = fs.statSync(path.join(assetsDir, file)).size;
+        assert.ok(bytes <= 150 * 1024, `${file} is ${bytes} bytes (> 150 KB limit)`);
+      }
+    }
+  }
+
+  const imgs = [...html.matchAll(/<img\b([^>]*)>/gi)];
+  for (const [, attrs] of imgs) {
+    assert.match(attrs, /loading="lazy"/i, 'Images must declare loading="lazy"');
+    assert.match(attrs, /width="\d+"/, 'Images must declare width to prevent CLS');
+    assert.match(attrs, /height="\d+"/, 'Images must declare height to prevent CLS');
+  }
+});
