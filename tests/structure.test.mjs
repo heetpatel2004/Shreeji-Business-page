@@ -107,3 +107,28 @@ test('Phase 6: About Us overview, yard stats, and seamless species marquee insid
   assert.match(css, /@keyframes marquee-scroll/);
   assert.match(css, /translate3d\(-50%,\s*0,\s*0\)/);
 });
+
+test('Phase 7: 4 species cards (Saag, Neem, Babul, Mango), Plywood note, swatches, tilt, and IntersectionObserver inside #about', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+  const js = extractScript(html);
+
+  const aboutMatch = html.match(/<section\s+id="about"[\s\S]*?<\/section>/);
+  assert.ok(aboutMatch, 'Expected #about section');
+  const aboutHtml = aboutMatch[0];
+
+  const cards = aboutHtml.match(/class="species-card\s+reveal"[^>]*data-tilt/g) || [];
+  assert.equal(cards.length, 4, 'Expected 4 tilt-enabled species cards inside #about');
+  for (const name of ['Saag', 'Neem', 'Babul', 'Mango', 'Plywood']) {
+    assert.ok(aboutHtml.includes(name), `#about must mention ${name}`);
+  }
+
+  assert.match(css, /\.species-grid\s*\{[^}]*perspective:/);
+  assert.match(css, /\.swatch--saag/);
+  assert.match(css, /\.swatch--neem/);
+  assert.match(css, /\.swatch--babul/);
+  assert.match(css, /\.swatch--mango/);
+
+  assert.match(js, /IntersectionObserver/);
+  assert.match(js, /querySelectorAll\('\[data-tilt\]'\)/);
+});

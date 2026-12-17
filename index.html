@@ -461,6 +461,100 @@
       .about-grid { grid-template-columns: 1fr; }
     }
 
+    /* === SPECIES CARDS (INSIDE ABOUT US) === */
+    .species-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .species-heading h3 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); }
+    .species-heading p { color: var(--ink-muted); font-size: 0.95rem; }
+
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+      perspective: 1100px;
+    }
+    .species-card {
+      display: grid;
+      gap: 0.85rem;
+      padding: 1.15rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform 0.28s var(--ease-out), opacity 0.6s var(--ease-out);
+      will-change: transform;
+    }
+    .js .species-card.reveal.is-visible {
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    }
+    .swatch {
+      height: 88px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(35, 23, 16, 0.2);
+    }
+    .swatch--saag {
+      background:
+        repeating-linear-gradient(6deg, transparent 0 7px, rgba(55, 29, 10, 0.24) 7px 9px),
+        linear-gradient(125deg, #BA7A34, #7F4918);
+    }
+    .swatch--neem {
+      background:
+        repeating-linear-gradient(-4deg, transparent 0 6px, rgba(66, 30, 18, 0.2) 6px 8px),
+        linear-gradient(125deg, #C7744B, #8E4125);
+    }
+    .swatch--babul {
+      background:
+        repeating-linear-gradient(2deg, transparent 0 5px, rgba(31, 18, 11, 0.28) 5px 7px),
+        linear-gradient(125deg, #8D5B3C, #52301C);
+    }
+    .swatch--mango {
+      background:
+        repeating-linear-gradient(-7deg, transparent 0 8px, rgba(96, 71, 37, 0.16) 8px 10px),
+        linear-gradient(125deg, #DFBE88, #B18A53);
+    }
+    .species-card h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      line-height: 1.15;
+    }
+    .species-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--amber-ink);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .species-card p { font-size: 0.92rem; color: var(--ink-muted); }
+
+    .plywood-bar {
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+    .plywood-bar strong { font-family: var(--font-display); font-size: 1.05rem; }
+    .plywood-bar p { color: var(--ink-muted); font-size: 0.94rem; }
+
+    @media (max-width: 1024px) {
+      .species-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .species-grid { grid-template-columns: 1fr; }
+    }
+
     /* ANCHOR:CSS_COMPONENTS */
     /* ANCHOR:CSS_RESPONSIVE */
   </style>
@@ -572,7 +666,45 @@
         </div>
       </div>
 
-      <!-- ANCHOR:ABOUT_SPECIES -->
+      <div class="container">
+        <div class="species-heading reveal">
+          <h3>Timber &amp; Board Stock We Supply</h3>
+          <p>Four core hardwoods stocked in standard and custom sections, plus graded plywood.</p>
+        </div>
+        <div class="species-grid">
+          <article class="species-card reveal" data-tilt>
+            <div class="swatch swatch--saag" aria-hidden="true"></div>
+            <span class="species-tag">Door Frames · Joinery</span>
+            <h4>Saag (Indian Teak)</h4>
+            <p>Dense, oil-rich grain for main doors, chowkhats, and heirloom furniture that lasts decades.</p>
+          </article>
+          <article class="species-card reveal" data-tilt>
+            <div class="swatch swatch--neem" aria-hidden="true"></div>
+            <span class="species-tag">Rafters · Pest-Resistant</span>
+            <h4>Neem</h4>
+            <p>Naturally bitter heartwood prized for interior framing, roof battens, and sturdy household frames.</p>
+          </article>
+          <article class="species-card reveal" data-tilt>
+            <div class="swatch swatch--babul" aria-hidden="true"></div>
+            <span class="species-tag">Heavy Duty · Formwork</span>
+            <h4>Babul</h4>
+            <p>Hard, high-impact acacia for construction supports, agricultural tools, and site bracing.</p>
+          </article>
+          <article class="species-card reveal" data-tilt>
+            <div class="swatch swatch--mango" aria-hidden="true"></div>
+            <span class="species-tag">Furniture · Crates</span>
+            <h4>Mango</h4>
+            <p>Workable light-toned hardwood suited for indoor cabinetry, panelling, and packaging crates.</p>
+          </article>
+        </div>
+        <div class="plywood-bar reveal">
+          <div>
+            <strong>Commercial &amp; Marine Plywood</strong>
+            <p>MR, BWR, and shuttering sheets in standard thicknesses, cut to sheet lists on request.</p>
+          </div>
+          <a class="btn btn--secondary" href="#contact">Ask for Sheet Sizes</a>
+        </div>
+      </div>
     </section>
 
     <!-- ANCHOR:MAIN_SECTIONS -->
@@ -631,6 +763,25 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       updateScrollState();
       attachTilt(document.querySelector('.hero-stage'), document.querySelector('.beam-tilt'), 12);
+      document.querySelectorAll('[data-tilt]').forEach((card) => attachTilt(card, card, 7));
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      }
       // ANCHOR:JS_INIT
     })();
   </script>
