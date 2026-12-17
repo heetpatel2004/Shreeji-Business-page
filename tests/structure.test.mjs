@@ -266,3 +266,28 @@ test('Phase 13: Real content swap gate incl. 5 leaders (enforced when REQUIRE_LI
     assert.match(attrs, /height="\d+"/, 'Images must declare height to prevent CLS');
   }
 });
+
+test('Phase 14: SEO meta, Open Graph, LocalBusiness JSON-LD, robots.txt, and sitemap.xml', () => {
+  const html = readHtml();
+  const ld = extractJsonLd(html);
+
+  assert.match(html, /<title>[^<]*timber supplier Unad[^<]*<\/title>/i);
+  assert.match(html, /<meta\s+name="description"\s+content="[^"]*timber supplier Unad[^"]*"/i);
+  assert.match(html, /<meta\s+property="og:title"/);
+  assert.match(html, /<meta\s+property="og:description"/);
+  assert.match(html, /<meta\s+property="og:type"\s+content="website"/);
+
+  assert.ok(ld, 'Expected LocalBusiness JSON-LD script');
+  assert.equal(ld['@type'], 'LocalBusiness');
+  assert.equal(ld.name, 'Shreeji Timber Mart');
+  assert.equal(ld.address.addressLocality, 'Unad');
+  assert.equal(ld.address.addressRegion, 'GJ');
+  assert.ok(Array.isArray(ld.sameAs) && ld.sameAs.length >= 1);
+
+  const robots = readProjectFile('robots.txt');
+  assert.match(robots, /User-agent:\s*\*/);
+  assert.match(robots, /Sitemap:\s*https:\/\//);
+
+  const sitemap = readProjectFile('sitemap.xml');
+  assert.match(sitemap, /<urlset[\s\S]*<loc>https:\/\/[\s\S]*<\/urlset>/);
+});
