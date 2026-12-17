@@ -185,3 +185,17 @@ test('Phase 10: Our Leadership section with 5 balanced leader cards (1 featured 
   assert.match(css, /\.leadership-grid\s*\{[^}]*grid-template-columns:\s*repeat\(4,/);
   assert.match(css, /\.leader-card--lead\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/);
 });
+
+test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-grain, and sequential Footer', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+
+  assert.match(html, /<section\s+id="contact"/);
+  assert.match(html, /href="tel:\+91\d{10}"/);
+  assert.match(html, /href="https:\/\/wa\.me\/91\d{10}\?text=/);
+  assert.match(html, /Unad,\s*Gujarat/i);
+  assert.match(html, /class="endgrain-ornament"\s+aria-hidden="true"/);
+  assert.match(html, /<footer\s+id="site-footer"[\s\S]*Shreeji Timber Mart/);
+
+  assert.match(css, /\.endgrain-ornament\s*\{[^}]*repeating-radial-gradient/);
+});

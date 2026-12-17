@@ -741,6 +741,75 @@
       .leader-card--lead { grid-template-columns: 1fr; align-items: start; }
     }
 
+    /* === CONTACT US & FOOTER === */
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2rem;
+      padding: clamp(1.75rem, 5vw, 3.25rem);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .contact-copy { position: relative; z-index: 1; display: grid; gap: 1rem; align-content: start; }
+    .contact-copy h2 { font-size: clamp(1.85rem, 3.6vw, 2.8rem); }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.35rem; }
+    .contact-details {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 0.85rem;
+      align-content: center;
+      font-size: 0.95rem;
+    }
+    .contact-details dt {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber-ink);
+    }
+    .contact-details dd { margin: 0.15rem 0 0; color: var(--ink); }
+    .endgrain-ornament {
+      position: absolute;
+      right: -70px;
+      bottom: -85px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      opacity: 0.22;
+      pointer-events: none;
+      background: repeating-radial-gradient(
+        circle at 46% 48%,
+        var(--ring-light) 0 4px,
+        var(--ring-mid) 4px 8px,
+        var(--ring-dark) 8px 11px
+      );
+    }
+
+    #site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 1.75rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .contact-card { grid-template-columns: 1fr; }
+    }
+
     /* ANCHOR:CSS_COMPONENTS */
     /* ANCHOR:CSS_RESPONSIVE */
   </style>
@@ -1018,11 +1087,48 @@
       </div>
     </section>
 
-    <!-- ANCHOR:MAIN_SECTIONS -->
+    <section id="contact" class="band" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-copy">
+            <p class="eyebrow">Contact Us</p>
+            <h2 id="contact-title">Send your wood list or visit our Unad yard.</h2>
+            <p>Share sizes, species, and quantity on WhatsApp or call directly for same-day stock availability and rates.</p>
+            <div class="contact-actions">
+              <a class="btn btn--primary" href="tel:+919800000000" data-placeholder="client">Call +91 98000 00000</a>
+              <a class="btn btn--secondary" href="https://wa.me/919800000000?text=Hello%20Shreeji%20Timber%20Mart%2C%20I%20would%20like%20a%20timber%20quote." target="_blank" rel="noopener noreferrer" data-placeholder="client">WhatsApp Quote</a>
+            </div>
+          </div>
+          <dl class="contact-details">
+            <div>
+              <dt>Timber Yard Address</dt>
+              <dd data-placeholder="client">Main Yard Road, Unad, Gujarat 385530</dd>
+              <dd><a href="https://maps.google.com/?q=Unad,Gujarat" target="_blank" rel="noopener noreferrer" data-placeholder="client">Open in Google Maps</a></dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd data-placeholder="client">Monday – Saturday, 8:30 AM – 7:00 PM</dd>
+            </div>
+          </dl>
+          <div class="endgrain-ornament" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ANCHOR:FOOTER -->
-  <footer id="site-footer"></footer>
+  <footer id="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Shreeji Timber Mart · Unad, Gujarat</p>
+      <div class="footer-links">
+        <a href="#about">About Us</a>
+        <a href="#why">Why Choose Us</a>
+        <a href="#how-we-work">How We Work</a>
+        <a href="#leadership">Our Leadership</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (() => {
