@@ -248,6 +248,9 @@ test('Phase 13: Real content swap gate incl. 5 leaders (enforced when REQUIRE_LI
   assert.doesNotMatch(html, /Leadership Member [1-5]/, 'Placeholder leader names remain');
   assert.doesNotMatch(html, /98000[\s-]*00000|9800000000/, 'Placeholder phone number remains');
   assert.doesNotMatch(html, /\.example\b/, 'Placeholder .example domain remains');
+  assert.doesNotMatch(html, /Main Yard Road/, 'Placeholder street address remains');
+  assert.doesNotMatch(readProjectFile('robots.txt'), /\.example\b/, 'Placeholder .example domain remains in robots.txt');
+  assert.doesNotMatch(readProjectFile('sitemap.xml'), /\.example\b/, 'Placeholder .example domain remains in sitemap.xml');
 
   const assetsDir = path.join(process.cwd(), 'assets');
   if (fs.existsSync(assetsDir)) {

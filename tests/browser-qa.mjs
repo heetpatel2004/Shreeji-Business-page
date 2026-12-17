@@ -108,6 +108,9 @@ async function run() {
     const desktopOverflow = await evalJs('document.documentElement.scrollWidth <= window.innerWidth');
     assert.equal(desktopOverflow, true, 'Desktop 1440px horizontal overflow detected');
 
+    const scrollPaddingTop = await evalJs('parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)');
+    assert.ok(scrollPaddingTop >= 72, `Expected scroll-padding-top to clear 68px sticky header, got ${scrollPaddingTop}px`);
+
     // Verify sequential vertical order of all 8 top-level bands
     const tops = await evalJs(`['site-nav','hero','about','why','how-we-work','leadership','contact','site-footer'].map((id) => {
       const el = document.getElementById(id);
@@ -175,27 +178,110 @@ async function run() {
     assert.ok(scrollCheck[1].p >= 0.34 && scrollCheck[1].active === '1', `Mid scroll failed: ${JSON.stringify(scrollCheck[1])}`);
     assert.ok(scrollCheck[2].p >= 0.67 && scrollCheck[2].active === '2', `Late scroll failed: ${JSON.stringify(scrollCheck[2])}`);
 
-    // Verify 360px mobile layout
+    // Verify 360px mobile layout and 360x640 #how-we-work sticky fold fit
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });
     await new Promise((r) => setTimeout(r, 300));
     const mobileOverflow = await evalJs('document.documentElement.scrollWidth <= window.innerWidth');
     assert.equal(mobileOverflow, true, 'Mobile 360px horizontal overflow detected');
 
-    // Verify reduced-motion and no-JS visibility
-    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-    const animState = await evalJs(`getComputedStyle(document.querySelector('.beam')).animationName`);
-    assert.equal(animState, 'none', 'Beam animation should disable under reduced motion');
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 2, mobile: true });
+    await new Promise((r) => setTimeout(r, 250));
+    const shortMobileOverflow = await evalJs('document.documentElement.scrollWidth <= window.innerWidth');
+    assert.equal(shortMobileOverflow, true, 'Mobile 360x640 horizontal overflow detected');
 
+    const stickyFitCheck = await evalJs(`(() => {
+      const sec = document.getElementById('how-we-work');
+      const top = sec.offsetTop;
+      const range = sec.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + range * 0.5, behavior: 'instant' });
+      window.dispatchEvent(new Event('scroll'));
+      return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const sticky = document.querySelector('.planks-sticky').getBoundingClientRect();
+        const stage = document.querySelector('.plank-stage').getBoundingClientRect();
+        const steps = [...document.querySelectorAll('.process-step')].map((el) => {
+          const rect = el.getBoundingClientRect();
+          return { step: el.getAttribute('data-step'), top: rect.top, bottom: rect.bottom };
+        });
+        r({
+          sticky: { top: sticky.top, bottom: sticky.bottom },
+          stage: { top: stage.top, bottom: stage.bottom },
+          steps
+        });
+      })));
+    })()`);
+    assert.ok(stickyFitCheck.sticky.top >= 67 && stickyFitCheck.sticky.bottom <= 640, `Expected .planks-sticky to fit inside 360x640 viewport below header, got ${JSON.stringify(stickyFitCheck.sticky)}`);
+    assert.ok(stickyFitCheck.stage.top >= 68 && stickyFitCheck.stage.bottom <= 640, `Expected .plank-stage to fit inside 360x640 viewport below header, got ${JSON.stringify(stickyFitCheck.stage)}`);
+    assert.equal(stickyFitCheck.steps.length, 3, 'Expected 3 .process-step elements');
+    for (const s of stickyFitCheck.steps) {
+      assert.ok(s.top >= 68 && s.bottom <= 640, `Expected .process-step ${s.step} to fit inside 360x640 viewport below header, got ${JSON.stringify(s)}`);
+    }
+
+    // Verify prefers-color-scheme: dark smoke check
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+    await new Promise((r) => setTimeout(r, 150));
+    const darkThemeState = await evalJs(`({
+      bgToken: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toUpperCase(),
+      bodyBg: getComputedStyle(document.body).backgroundColor
+    })`);
+    assert.equal(darkThemeState.bgToken, '#18110C', `Expected dark --bg token #18110C, got ${darkThemeState.bgToken}`);
+    assert.equal(darkThemeState.bodyBg, 'rgb(24, 17, 12)', `Expected dark body background rgb(24, 17, 12), got ${darkThemeState.bodyBg}`);
+    assertNoConsoleErrors();
+
+    // Verify prefers-reduced-motion: reduce reload, immediate reveal visibility, static --p, and suppressed tilt
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await cdp.send('Page.reload', { ignoreCache: true });
+    await new Promise((r) => setTimeout(r, 600));
+    const reducedStageRect = await evalJs(`(() => {
+      const r = document.querySelector('.hero-stage').getBoundingClientRect();
+      return { x: r.left + r.width * 0.85, y: r.top + r.height * 0.25 };
+    })()`);
+    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: reducedStageRect.x, y: reducedStageRect.y });
+    const reducedMotionState = await evalJs(`(() => {
+      const sec = document.getElementById('how-we-work');
+      const top = sec.offsetTop;
+      const range = sec.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + range * 0.8, behavior: 'instant' });
+      window.dispatchEvent(new Event('scroll'));
+      return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const aboutGrid = document.querySelector('.about-grid.reveal');
+        const plankStage = document.querySelector('.plank-stage');
+        const beamTilt = document.querySelector('.beam-tilt');
+        r({
+          beamAnim: getComputedStyle(document.querySelector('.beam')).animationName,
+          aboutHasVisible: aboutGrid.classList.contains('is-visible'),
+          aboutOpacity: getComputedStyle(aboutGrid).opacity,
+          pComputed: getComputedStyle(plankStage).getPropertyValue('--p').trim(),
+          pInline: plankStage.style.getPropertyValue('--p'),
+          tiltYInline: beamTilt.style.getPropertyValue('--tilt-y'),
+          tiltYComputed: getComputedStyle(beamTilt).getPropertyValue('--tilt-y').trim()
+        });
+      })));
+    })()`);
+    assert.equal(reducedMotionState.beamAnim, 'none', 'Beam animation should disable under reduced motion');
+    assert.equal(reducedMotionState.aboutHasVisible, true, '.about-grid.reveal should receive .is-visible immediately under reduced motion');
+    assert.equal(reducedMotionState.aboutOpacity, '1', '.about-grid.reveal opacity should be 1 immediately under reduced motion');
+    assert.equal(reducedMotionState.pComputed, '0.45', `--p should remain 0.45 on scroll under reduced motion, got ${reducedMotionState.pComputed}`);
+    assert.equal(reducedMotionState.pInline, '', `--p inline style should not be set under reduced motion, got "${reducedMotionState.pInline}"`);
+    assert.equal(reducedMotionState.tiltYInline, '', `--tilt-y inline style should remain empty on hover under reduced motion, got "${reducedMotionState.tiltYInline}"`);
+    assert.ok(reducedMotionState.tiltYComputed === '' || reducedMotionState.tiltYComputed === '0deg', `--tilt-y computed value should remain 0deg on hover under reduced motion, got "${reducedMotionState.tiltYComputed}"`);
+
+    // Verify no-JS visibility
+    await cdp.send('Emulation.setEmulatedMedia', { features: [] });
     await cdp.send('Emulation.setScriptExecutionDisabled', { value: true });
     await cdp.send('Page.reload', { ignoreCache: true });
     await new Promise((r) => setTimeout(r, 500));
     await cdp.send('Emulation.setScriptExecutionDisabled', { value: false });
     const noJsState = await evalJs(`({
       hasJsClass: document.documentElement.classList.contains('js'),
+      aboutRevealOpacity: getComputedStyle(document.querySelector('.about-grid.reveal')).opacity,
+      leaderRevealOpacity: getComputedStyle(document.querySelector('#leadership .leader-card.reveal')).opacity,
       aboutOpacity: getComputedStyle(document.getElementById('about-title')).opacity,
       leaderOpacity: getComputedStyle(document.getElementById('leadership-title')).opacity
     })`);
     assert.equal(noJsState.hasJsClass, false, 'js class should not exist when scripts are disabled');
+    assert.equal(noJsState.aboutRevealOpacity, '1', '.about-grid.reveal must remain visible with JavaScript disabled');
+    assert.equal(noJsState.leaderRevealOpacity, '1', '#leadership .leader-card.reveal must remain visible with JavaScript disabled');
     assert.equal(noJsState.aboutOpacity, '1', 'About content must remain visible with JavaScript disabled');
     assert.equal(noJsState.leaderOpacity, '1', 'Leadership content must remain visible with JavaScript disabled');
 

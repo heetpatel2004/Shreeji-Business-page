@@ -88,7 +88,10 @@
 
     /* ANCHOR:CSS_BASE */
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 0.5rem);
+    }
     body {
       margin: 0;
       background: var(--bg);
@@ -285,7 +288,7 @@
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: clamp(2rem, 5vw, 4rem);
       align-items: center;
     }
@@ -432,7 +435,7 @@
     }
     .about-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       gap: clamp(1.5rem, 4vw, 3rem);
       align-items: start;
       margin-bottom: 2.25rem;
@@ -648,6 +651,8 @@
     }
     .plank-stage {
       --p: 0.45;
+      --plank-spread: 34px;
+      --plank-base-gap: 10px;
       position: relative;
       height: clamp(250px, 38vh, 340px);
       display: grid;
@@ -672,7 +677,7 @@
         rotateZ(calc(-20deg + (16deg * var(--p)) + (var(--offset) * 3deg * var(--p))))
         translate3d(
           calc(var(--offset) * 10px * var(--p)),
-          calc(var(--offset) * (10px + 34px * var(--p))),
+          calc(var(--offset) * (var(--plank-base-gap) + var(--plank-spread) * var(--p))),
           calc(var(--offset) * 14px * var(--p))
         );
     }
@@ -699,9 +704,22 @@
     .process-step p { font-size: 0.94rem; color: var(--ink-muted); }
 
     @media (max-width: 860px) {
-      .planks-layout { grid-template-columns: 1fr; gap: 1.25rem; }
-      .plank-stage { height: 210px; }
-      .plank { height: 30px; }
+      .planks-layout { grid-template-columns: 1fr; gap: 0.85rem; }
+      .plank-stage {
+        --plank-spread: 20px;
+        --plank-base-gap: 6px;
+        height: 148px;
+      }
+      .plank { height: 28px; }
+    }
+    @media (max-width: 860px), (max-height: 740px) {
+      .planks-sticky { padding-block: 0.75rem; }
+      #how-we-work .section-head { margin-bottom: 0.6rem; gap: 0.4rem; }
+      #how-we-work .section-head h2 { font-size: clamp(1.35rem, 5vw, 1.8rem); }
+      .process-steps { gap: 0.45rem; margin-top: 0; }
+      .process-step { padding: 0.5rem 0.85rem; }
+      .process-step h3 { font-size: 1rem; margin-bottom: 0.1rem; }
+      .process-step p { font-size: 0.84rem; line-height: 1.35; }
     }
 
     /* === OUR LEADERSHIP (5 MEMBERS: 1 FEATURED + 4 PARTNERS) === */
@@ -777,7 +795,7 @@
       position: relative;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
       gap: 2rem;
       padding: clamp(1.75rem, 5vw, 3.25rem);
       border-radius: var(--radius-lg);
