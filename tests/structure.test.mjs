@@ -146,3 +146,23 @@ test('Phase 8: Why Choose Us section placed after About Us with 4 inline SVG ico
   assert.equal(icons.length, 4, 'Expected 4 crisp 24x24 inline SVG icons');
   assert.ok(html.indexOf('id="about"') < html.indexOf('id="why"'), '#why must follow #about');
 });
+
+test('Phase 9: How We Work 230vh pinned plank stack with 5 planks driven by --p and 34%/67% thresholds', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+  const js = extractScript(html);
+
+  assert.match(html, /<section\s+id="how-we-work"\s+class="planks-section"/);
+  const planks = html.match(/class="plank plank--[1-5]"/g) || [];
+  assert.equal(planks.length, 5, 'Expected 5 planks in stack');
+  const steps = html.match(/class="process-step[^"]*"\s+data-step="[012]"/g) || [];
+  assert.equal(steps.length, 3, 'Expected 3 process steps (Choose, Cut, Deliver)');
+
+  assert.match(css, /\.planks-section\s*\{[^}]*min-height:\s*230vh/);
+  assert.match(css, /--p:\s*0\.45/);
+  assert.match(css, /var\(--p\)/);
+
+  assert.match(js, /setProperty\('--p'/);
+  assert.match(js, /0\.34/);
+  assert.match(js, /0\.67/);
+});
