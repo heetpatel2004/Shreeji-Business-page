@@ -33,7 +33,7 @@ Page sections in strict sequential order:
 
 ## 5. Design requirements
 - Colors: walnut dark, teak amber, forest green, light ash. Dark mode supported.
-- Typography: Archivo (display, wide weights) and Instrument Sans (body).
+- Typography: Inter (modern geometric/neo-grotesque across headings and body).
 - Minimal text. Visual weight comes from 3D and motion.
 - Motion: hero beam rotation, mouse tilt, card tilt, scroll-driven plank separation, reveal on scroll. All respect reduced-motion.
 

@@ -13,7 +13,7 @@ test('Phase 1: Foundation markup, fonts, tokens, light/dark themes, and focus st
 
   assert.match(html, /<!doctype html>/i);
   assert.match(html, /<html\s+lang="en">/i);
-  assert.match(html, /fonts\.googleapis\.com.*Archivo.*Instrument\+Sans/i);
+  assert.match(html, /fonts\.googleapis\.com.*family=Inter:/i);
   assert.match(html, /<header\s+id="site-nav"/);
   assert.match(html, /<main\s+id="main-content"/);
   assert.match(html, /<footer\s+id="site-footer"/);

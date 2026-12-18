@@ -10,7 +10,7 @@ Static single-page site. One HTML file with inline CSS and JavaScript. No framew
 | Styling | CSS custom properties, Grid, Flexbox |
 | 3D | CSS 3D transforms (`perspective`, `preserve-3d`, `rotateX/Y/Z`, `translateZ`) |
 | Motion | CSS keyframes + `IntersectionObserver` + one passive scroll listener |
-| Fonts | Google Fonts: Archivo, Instrument Sans (with system fallbacks) |
+| Fonts | Google Fonts: Inter (weights 400–800, with system fallbacks) |
 | Hosting | Any static host (Netlify, Vercel, GitHub Pages, or the client's cPanel) |
 
 ## 3. Key components (in sequential page order)
