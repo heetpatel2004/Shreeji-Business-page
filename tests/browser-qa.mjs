@@ -188,6 +188,29 @@ async function run() {
     assert.ok(scrollCheck[1].p >= 0.34 && scrollCheck[1].active === '1', `Mid scroll failed: ${JSON.stringify(scrollCheck[1])}`);
     assert.ok(scrollCheck[2].p >= 0.67 && scrollCheck[2].active === '2', `Late scroll failed: ${JSON.stringify(scrollCheck[2])}`);
 
+    // Verify scroll top/bottom toggle button flips cleanly at bottom and top
+    const scrollFabCheck = await evalJs(`(() => {
+      const btn = document.getElementById('scroll-toggle');
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.dispatchEvent(new Event('scroll'));
+      return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const atTopUp = btn.classList.contains('is-up');
+        const topLabel = btn.getAttribute('aria-label');
+        window.scrollTo({ top: maxY, behavior: 'instant' });
+        window.dispatchEvent(new Event('scroll'));
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const atBottomUp = btn.classList.contains('is-up');
+          const bottomLabel = btn.getAttribute('aria-label');
+          r({ atTopUp, topLabel, atBottomUp, bottomLabel });
+        }));
+      })));
+    })()`);
+    assert.equal(scrollFabCheck.atTopUp, false, 'Scroll button should point down at top');
+    assert.equal(scrollFabCheck.topLabel, 'Scroll to bottom');
+    assert.equal(scrollFabCheck.atBottomUp, true, 'Scroll button should point up at bottom');
+    assert.equal(scrollFabCheck.bottomLabel, 'Scroll to top');
+
     // Verify 360px mobile layout and 360x640 #how-we-work sticky fold fit
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });
     await new Promise((r) => setTimeout(r, 300));

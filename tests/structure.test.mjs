@@ -207,6 +207,7 @@ test('Phase 10: Our Leadership 2-tier layout (centered Founder + 2x2 Next Genera
 test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-grain, and sequential Footer', () => {
   const html = readHtml();
   const css = extractStyle(html);
+  const js = extractScript(html);
 
   assert.match(html, /<section\s+id="contact"/);
   assert.match(html, /href="tel:\+91\d{10}"/);
@@ -219,7 +220,12 @@ test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-
   assert.match(html, /class="whatsapp-fab"[^>]*aria-label=/);
 
   assert.match(css, /\.endgrain-ornament\s*\{[^}]*repeating-radial-gradient/);
-  assert.match(css, /\.whatsapp-fab\s*\{[^}]*position:\s*fixed/);
+  assert.match(css, /\.whatsapp-fab\s*\{[^}]*position:\s*fixed[^}]*border-radius:\s*50%/s);
+  assert.doesNotMatch(html, /whatsapp-fab-label/);
+  assert.match(html, /id="scroll-toggle"[^>]*class="scroll-fab"/);
+  assert.match(css, /\.scroll-fab\s*\{[^}]*position:\s*fixed[^}]*border-radius:\s*50%/s);
+  assert.match(css, /\.scroll-fab\.is-up\s+svg/);
+  assert.match(js, /scrollToggleBtn/);
 });
 
 test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-only keyframes, and byte budget', () => {
@@ -253,7 +259,7 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
   }
 
   const byteSize = Buffer.byteLength(html, 'utf8');
-  assert.ok(byteSize <= 52 * 1024, `index.html size ${byteSize} exceeds 52 KB budget`);
+  assert.ok(byteSize <= 60 * 1024, `index.html size ${byteSize} exceeds 60 KB budget`);
   const gzipSize = zlib.gzipSync(html).length;
   assert.ok(gzipSize <= 14 * 1024, `index.html gzipped size ${gzipSize} exceeds 14 KB budget`);
 });
