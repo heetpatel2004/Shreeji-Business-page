@@ -122,7 +122,7 @@ test('Phase 7: 4 species cards (Saag, Neem, Babul, Mango), Plywood note, swatche
 
   const cards = aboutHtml.match(/class="species-card\s+reveal"[^>]*data-tilt/g) || [];
   assert.equal(cards.length, 4, 'Expected 4 tilt-enabled species cards inside #about');
-  for (const name of ['Saag', 'Neem', 'Babul', 'Mango', 'Plywood']) {
+  for (const name of ['Saag', 'Neem', 'Babul', 'Mango', 'Commercial &amp; Marine Wood']) {
     assert.ok(aboutHtml.includes(name), `#about must mention ${name}`);
   }
 
@@ -170,7 +170,7 @@ test('Phase 9: How We Work 230vh pinned plank stack with 5 planks driven by --p 
   assert.match(js, /0\.67/);
 });
 
-test('Phase 10: Our Leadership section with 5 balanced leader cards (1 featured lead + 4 partners)', () => {
+test('Phase 10: Our Leadership 2-tier layout (centered Founder + 2x2 Next Generation grid ordered by position)', () => {
   const html = readHtml();
   const css = extractStyle(html);
 
@@ -181,12 +181,27 @@ test('Phase 10: Our Leadership section with 5 balanced leader cards (1 featured 
   const cards = secHtml.match(/class="leader-card[^"]*reveal"/g) || [];
   assert.equal(cards.length, 5, 'Expected exactly 5 leadership cards');
   assert.match(secHtml, /class="leader-card leader-card--lead reveal"/);
+  assert.match(secHtml, /The Next Generation/);
 
   const avatars = secHtml.match(/class="leader-avatar"/g) || [];
   assert.equal(avatars.length, 5, 'Expected 5 leader avatars');
 
-  assert.match(css, /\.leadership-grid\s*\{[^}]*grid-template-columns:\s*repeat\(4,/);
-  assert.match(css, /\.leader-card--lead\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/);
+  const orderedNames = [
+    'Mr. Virjibhai Devjibhai Nakrani',
+    'Mr. Vipulbhai Virjibhai Nakrani',
+    'Mr. Dharmendrabhai Virjibhai Nakrani',
+    'Mr. Vishnubhai Virjibhai Nakrani',
+    'Mr. Tulsidas Virjibhai Nakrani'
+  ];
+  let prevIdx = -1;
+  for (const name of orderedNames) {
+    const idx = secHtml.indexOf(name);
+    assert.ok(idx > prevIdx, `Expected ${name} in position order inside #leadership`);
+    prevIdx = idx;
+  }
+
+  assert.match(css, /\.leadership-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,/);
+  assert.match(css, /\.leader-card--lead\s*\{[^}]*margin-inline:\s*auto/);
 });
 
 test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-grain, and sequential Footer', () => {
@@ -197,6 +212,7 @@ test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-
   assert.match(html, /href="tel:\+91\d{10}"/);
   assert.match(html, /href="https:\/\/wa\.me\/91\d{10}\?text=/);
   assert.match(html, /Unad,\s*Gujarat/i);
+  assert.match(html, /Thursday:\s*Closed\s*\(Holiday\)/i);
   assert.match(html, /class="endgrain-ornament"\s+aria-hidden="true"/);
   assert.match(html, /<footer\s+id="site-footer"[\s\S]*Shreeji Timber Mart/);
 
@@ -225,7 +241,7 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
   }
 
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.match(css, /\.beam,\s*\.marquee-track,\s*\.js \.hero-copy > \*\s*\{\s*animation:\s*none/s);
+  assert.match(css, /\.beam,\s*\.marquee-track,\s*\.js \.hero-copy\s*>\s*\*\s*\{\s*animation:\s*none/s);
 
   const keyframesBlocks = [...css.matchAll(/@keyframes\s+[\w-]+\s*\{([\s\S]*?)\n\s*\}/g)];
   assert.ok(keyframesBlocks.length >= 3, 'Expected hero, beam, and marquee keyframes');
@@ -287,6 +303,7 @@ test('Phase 14: SEO meta, Open Graph, LocalBusiness JSON-LD, robots.txt, and sit
   assert.equal(ld.name, 'Shreeji Timber Mart');
   assert.equal(ld.address.addressLocality, 'Unad');
   assert.equal(ld.address.addressRegion, 'GJ');
+  assert.match(ld.openingHours, /Mo-We,\s*Fr-Su/);
   assert.ok(Array.isArray(ld.sameAs) && ld.sameAs.length >= 1);
 
   const robots = readProjectFile('robots.txt');

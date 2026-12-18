@@ -121,20 +121,30 @@ async function run() {
       assert.ok(tops[i] > tops[i - 1], `Section order broken at index ${i}: ${JSON.stringify(tops)}`);
     }
 
-    // Verify 5 leadership cards balanced geometry (1 full-width lead + 4 partner cards in one desktop row)
+    // Verify 5 leadership cards 2-tier geometry (centered Founder above 2x2 Next Generation grid)
     const leadershipCheck = await evalJs(`(() => {
       const cards = [...document.querySelectorAll('#leadership .leader-card')];
       const rects = cards.map((c) => c.getBoundingClientRect());
+      const gridRect = document.querySelector('.leadership-grid').getBoundingClientRect();
       return {
         count: cards.length,
         leadWidth: rects[0]?.width,
-        gridWidth: document.querySelector('.leadership-grid').getBoundingClientRect().width,
-        partnerTops: rects.slice(1).map((r) => Math.round(r.top))
+        leadCenterX: rects[0] ? rects[0].left + rects[0].width / 2 : 0,
+        gridWidth: gridRect.width,
+        gridCenterX: gridRect.left + gridRect.width / 2,
+        leadBottom: Math.round(rects[0]?.bottom || 0),
+        row1Tops: rects.slice(1, 3).map((r) => Math.round(r.top)),
+        row1Bottom: Math.round(rects[1]?.bottom || 0),
+        row2Tops: rects.slice(3, 5).map((r) => Math.round(r.top))
       };
     })()`);
     assert.equal(leadershipCheck.count, 5, 'Expected 5 leadership cards');
-    assert.ok(Math.abs(leadershipCheck.leadWidth - leadershipCheck.gridWidth) < 2, 'Lead card should span full grid width');
-    assert.equal(new Set(leadershipCheck.partnerTops).size, 1, 'Expected 4 partner cards aligned on one row on 1440px desktop');
+    assert.ok(leadershipCheck.leadWidth < leadershipCheck.gridWidth, 'Founder card should be compact centered card');
+    assert.ok(Math.abs(leadershipCheck.leadCenterX - leadershipCheck.gridCenterX) < 4, 'Founder card should be centered above grid');
+    assert.equal(new Set(leadershipCheck.row1Tops).size, 1, 'Expected first 2 Next Generation cards aligned on row 1');
+    assert.equal(new Set(leadershipCheck.row2Tops).size, 1, 'Expected last 2 Next Generation cards aligned on row 2');
+    assert.ok(leadershipCheck.row1Tops[0] > leadershipCheck.leadBottom, 'Next Generation row 1 must appear below Founder card');
+    assert.ok(leadershipCheck.row2Tops[0] > leadershipCheck.row1Bottom, 'Next Generation row 2 must appear below row 1');
 
     // Verify fine-pointer mouse tilt on hero stage
     const stageRect = await evalJs(`(() => {
