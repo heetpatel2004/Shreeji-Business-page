@@ -38,7 +38,7 @@ test('Phase 2: Header sticky nav, sequential anchors, progress bar scaleX, and s
 
   assert.match(html, /id="scroll-progress"/);
   assert.match(html, /<nav\s+aria-label="Primary"/);
-  assert.match(html, /href="#about"[\s\S]*href="#why"[\s\S]*href="#how-we-work"[\s\S]*href="#leadership"/);
+  assert.match(html, /href="#about"[\s\S]*href="#why"[\s\S]*href="#how-we-work"[\s\S]*href="#leadership"[\s\S]*href="#branches"/);
   assert.match(html, /href="#contact"[^>]*>Get a quote</i);
 
   assert.match(css, /\.scroll-progress\s*\{[^}]*scaleX\(var\(--scroll-progress\)\)/);
@@ -204,6 +204,36 @@ test('Phase 10: Our Leadership 2-tier layout (centered Founder + 2x2 Next Genera
   assert.match(css, /\.leader-card--lead\s*\{[^}]*margin-inline:\s*auto/);
 });
 
+test('Phase 10b: Our Branches section with 4 Mehsana district branches and illustrations', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+
+  const sectionMatch = html.match(/<section\s+id="branches"[\s\S]*?<\/section>/);
+  assert.ok(sectionMatch, 'Expected #branches section');
+  const secHtml = sectionMatch[0];
+
+  const cards = secHtml.match(/class="branch-card[^"]*reveal"/g) || [];
+  assert.equal(cards.length, 4, 'Expected 4 branch cards');
+
+  for (const text of [
+    'Shreeji Timber Mart',
+    'Unad',
+    'Headquarter',
+    'Shreeji Woods',
+    'Khanpur',
+    'Shreeji Wood Industries',
+    'Sipor',
+    'Umiya Wood Industries',
+    'Kheralu GIDC',
+    'Mehsana'
+  ]) {
+    assert.ok(secHtml.toLowerCase().includes(text.toLowerCase()), `#branches must include ${text}`);
+  }
+
+  assert.match(css, /\.branches-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,/);
+  assert.match(css, /\.branch-media\b/);
+});
+
 test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-grain, and sequential Footer', () => {
   const html = readHtml();
   const css = extractStyle(html);
@@ -239,6 +269,7 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
     '<section id="why"',
     '<section id="how-we-work"',
     '<section id="leadership"',
+    '<section id="branches"',
     '<section id="contact"',
     '<footer id="site-footer"'
   ];
@@ -263,9 +294,9 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
   }
 
   const byteSize = Buffer.byteLength(html, 'utf8');
-  assert.ok(byteSize <= 60 * 1024, `index.html size ${byteSize} exceeds 60 KB budget`);
+  assert.ok(byteSize <= 68 * 1024, `index.html size ${byteSize} exceeds 68 KB budget`);
   const gzipSize = zlib.gzipSync(html).length;
-  assert.ok(gzipSize <= 14 * 1024, `index.html gzipped size ${gzipSize} exceeds 14 KB budget`);
+  assert.ok(gzipSize <= 16 * 1024, `index.html gzipped size ${gzipSize} exceeds 16 KB budget`);
 });
 
 test('Phase 13: Real content swap gate incl. 5 leaders (enforced when REQUIRE_LIVE_CONTENT=1)', (t) => {

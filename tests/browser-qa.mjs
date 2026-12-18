@@ -111,8 +111,8 @@ async function run() {
     const scrollPaddingTop = await evalJs('parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)');
     assert.ok(scrollPaddingTop >= 72, `Expected scroll-padding-top to clear 68px sticky header, got ${scrollPaddingTop}px`);
 
-    // Verify sequential vertical order of all 8 top-level bands
-    const tops = await evalJs(`['site-nav','hero','about','why','how-we-work','leadership','contact','site-footer'].map((id) => {
+    // Verify sequential vertical order of all 9 top-level bands
+    const tops = await evalJs(`['site-nav','hero','about','why','how-we-work','leadership','branches','contact','site-footer'].map((id) => {
       const el = document.getElementById(id);
       return el ? el.getBoundingClientRect().top + window.scrollY : -1;
     })`);
@@ -120,6 +120,20 @@ async function run() {
     for (let i = 1; i < tops.length; i++) {
       assert.ok(tops[i] > tops[i - 1], `Section order broken at index ${i}: ${JSON.stringify(tops)}`);
     }
+
+    // Verify 4 branch cards 2x2 geometry on desktop
+    const branchesCheck = await evalJs(`(() => {
+      const cards = [...document.querySelectorAll('#branches .branch-card')];
+      const rects = cards.map((c) => c.getBoundingClientRect());
+      return {
+        count: cards.length,
+        row1Tops: rects.slice(0, 2).map((r) => Math.round(r.top)),
+        row2Tops: rects.slice(2, 4).map((r) => Math.round(r.top))
+      };
+    })()`);
+    assert.equal(branchesCheck.count, 4, 'Expected 4 branch cards');
+    assert.equal(new Set(branchesCheck.row1Tops).size, 1, 'Expected first 2 branch cards on row 1');
+    assert.equal(new Set(branchesCheck.row2Tops).size, 1, 'Expected last 2 branch cards on row 2');
 
     // Verify 5 leadership cards 2-tier geometry (centered Founder above 2x2 Next Generation grid)
     const leadershipCheck = await evalJs(`(() => {

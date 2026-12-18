@@ -283,18 +283,22 @@
 
     .species-card:nth-child(2),
     .why-card:nth-child(2),
-    .leadership-grid .leader-card:nth-child(2) { --reveal-delay: 90ms; }
+    .leadership-grid .leader-card:nth-child(2),
+    .branches-grid .branch-card:nth-child(2) { --reveal-delay: 90ms; }
 
     .species-card:nth-child(3),
     .why-card:nth-child(3),
-    .leadership-grid .leader-card:nth-child(3) { --reveal-delay: 180ms; }
+    .leadership-grid .leader-card:nth-child(3),
+    .branches-grid .branch-card:nth-child(3) { --reveal-delay: 180ms; }
 
     .species-card:nth-child(4),
     .why-card:nth-child(4),
-    .leadership-grid .leader-card:nth-child(4) { --reveal-delay: 270ms; }
+    .leadership-grid .leader-card:nth-child(4),
+    .branches-grid .branch-card:nth-child(4) { --reveal-delay: 270ms; }
 
     .why-card.reveal.is-visible:hover,
-    .leader-card.reveal.is-visible:hover {
+    .leader-card.reveal.is-visible:hover,
+    .branch-card.reveal.is-visible:hover {
       transform: translateY(-3px);
       transition-duration: 0.28s;
       transition-delay: 0ms;
@@ -1268,6 +1272,97 @@
       }
     }
 
+    /* === OUR BRANCHES === */
+    #branches {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .branch-card {
+      display: grid;
+      gap: 0.9rem;
+      align-content: start;
+      padding: 1.2rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .branch-card--hq {
+      border-color: color-mix(in srgb, var(--amber) 45%, var(--border));
+    }
+
+    .branch-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--wood-light) 18%, var(--surface)), color-mix(in srgb, var(--green) 14%, var(--surface)));
+    }
+
+    .branch-media svg {
+      width: 100%;
+      height: 100%;
+      color: var(--ink);
+    }
+
+    .branch-badge {
+      justify-self: start;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: color-mix(in srgb, var(--amber) 14%, transparent);
+      color: var(--amber-ink);
+    }
+
+    .branch-card--hq .branch-badge {
+      background: color-mix(in srgb, var(--green) 16%, transparent);
+      color: var(--green);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .branch-card--hq .branch-badge {
+        background: color-mix(in srgb, var(--amber) 20%, transparent);
+        color: var(--amber);
+      }
+    }
+
+    .branch-info {
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .branch-info h3 {
+      font-size: 1.22rem;
+    }
+
+    .branch-loc {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--amber-ink);
+    }
+
+    .branch-info p:last-child {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 640px) {
+      .branches-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* === CONTACT US & FOOTER === */
     .contact-card {
       position: relative;
@@ -1493,6 +1588,13 @@
         opacity: 1;
         transform: none;
       }
+
+      .why-card.reveal.is-visible:hover,
+      .leader-card.reveal.is-visible:hover,
+      .branch-card.reveal.is-visible:hover {
+        transform: none;
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -1519,6 +1621,7 @@
           <li><a href="#why">Why Us</a></li>
           <li><a href="#how-we-work">How We Work</a></li>
           <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#branches">Branches</a></li>
         </ul>
       </nav>
       <a class="btn btn--primary nav-cta" href="#contact">Get a quote</a>
@@ -1795,6 +1898,91 @@
       </div>
     </section>
 
+    <section id="branches" class="band" aria-labelledby="branches-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our Branches</p>
+          <h2 id="branches-title">Four timber yards &amp; mills across Mehsana District.</h2>
+          <p>Headquartered in Unad with sister yards and sawmilling units across Mehsana District, Gujarat for faster stock availability and dispatch.</p>
+        </div>
+        <div class="branches-grid">
+          <article class="branch-card branch-card--hq reveal">
+            <div class="branch-media">
+              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
+                <path d="M24 146h272" opacity="0.35"/>
+                <path d="M44 146V78l116-42 116 42v68"/>
+                <path d="M84 146V94h152v52" stroke="var(--amber)"/>
+                <path d="M134 146v-36h52v36"/>
+                <circle cx="64" cy="126" r="10" stroke="var(--wood-mid)"/><circle cx="64" cy="126" r="4" stroke="var(--wood-mid)"/>
+                <circle cx="256" cy="126" r="10" stroke="var(--wood-mid)"/><circle cx="256" cy="126" r="4" stroke="var(--wood-mid)"/>
+              </svg>
+            </div>
+            <span class="branch-badge">Main Branch · Headquarter</span>
+            <div class="branch-info">
+              <h3>Shreeji Timber Mart</h3>
+              <p class="branch-loc">Unad, Mehsana District, Gujarat</p>
+              <p>Main headquarters, seasoned hardwood yard, customer quoting desk, and primary dispatch hub.</p>
+            </div>
+          </article>
+
+          <article class="branch-card reveal">
+            <div class="branch-media">
+              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
+                <path d="M24 146h272" opacity="0.35"/>
+                <path d="M46 146V82l74-30 74 30v64"/>
+                <path d="M194 94h80v52" stroke="var(--amber)"/>
+                <path d="M68 132h94M68 118h94M68 104h94" stroke="var(--wood-mid)"/>
+                <rect x="214" y="112" width="40" height="34"/>
+              </svg>
+            </div>
+            <span class="branch-badge">Branch</span>
+            <div class="branch-info">
+              <h3>Shreeji Woods</h3>
+              <p class="branch-loc">Khanpur, Mehsana District, Gujarat</p>
+              <p>Regional timber stock yard serving nearby towns, builders, and carpenter workshops around Khanpur.</p>
+            </div>
+          </article>
+
+          <article class="branch-card reveal">
+            <div class="branch-media">
+              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
+                <path d="M24 146h272" opacity="0.35"/>
+                <path d="M44 146V74l58-24v24l58-24v24l58-24v96h58V92h-58"/>
+                <circle cx="102" cy="116" r="16" stroke="var(--amber)"/>
+                <circle cx="102" cy="116" r="5" stroke="var(--amber)"/>
+                <path d="M148 132h94M148 118h94" stroke="var(--wood-mid)"/>
+              </svg>
+            </div>
+            <span class="branch-badge">Sawmilling Branch</span>
+            <div class="branch-info">
+              <h3>Shreeji Wood Industries</h3>
+              <p class="branch-loc">Sipor, Mehsana District, Gujarat</p>
+              <p>Heavy log processing, band-saw sizing, and bulk structural timber preparation in Sipor.</p>
+            </div>
+          </article>
+
+          <article class="branch-card reveal">
+            <div class="branch-media">
+              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
+                <path d="M24 146h272" opacity="0.35"/>
+                <path d="M44 146V68h232v78"/>
+                <path d="M44 88h232" stroke="var(--amber)"/>
+                <rect x="70" y="102" width="64" height="44"/>
+                <rect x="186" y="102" width="64" height="44"/>
+                <path d="M148 134h24M148 122h24M148 110h24" stroke="var(--wood-mid)"/>
+              </svg>
+            </div>
+            <span class="branch-badge">Industrial Branch</span>
+            <div class="branch-info">
+              <h3>Umiya Wood Industries</h3>
+              <p class="branch-loc">Kheralu GIDC, Mehsana District, Gujarat</p>
+              <p>GIDC industrial timber unit supporting commercial orders, crates, and cut-to-size supplies.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="contact" class="band" aria-labelledby="contact-title">
       <div class="container">
         <div class="contact-card reveal">
@@ -1838,6 +2026,7 @@
         <a href="#why">Why Choose Us</a>
         <a href="#how-we-work">How We Work</a>
         <a href="#leadership">Our Leadership</a>
+        <a href="#branches">Our Branches</a>
         <a href="#contact">Contact Us</a>
       </div>
     </div>
