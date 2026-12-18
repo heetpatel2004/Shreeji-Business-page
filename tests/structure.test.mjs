@@ -251,6 +251,10 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
 
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(css, /\.beam,\s*\.marquee-track,\s*\.js \.hero-copy\s*>\s*\*\s*\{\s*animation:\s*none/s);
+  assert.match(css, /--reveal-delay/);
+  assert.match(css, /--hero-p/);
+  assert.match(css, /\.nav-links a::after/);
+  assert.match(extractScript(html), /--hero-p/);
 
   const keyframesBlocks = [...css.matchAll(/@keyframes\s+[\w-]+\s*\{([\s\S]*?)\n\s*\}/g)];
   assert.ok(keyframesBlocks.length >= 3, 'Expected hero, beam, and marquee keyframes');

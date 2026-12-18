@@ -188,6 +188,29 @@ async function run() {
     assert.ok(scrollCheck[1].p >= 0.34 && scrollCheck[1].active === '1', `Mid scroll failed: ${JSON.stringify(scrollCheck[1])}`);
     assert.ok(scrollCheck[2].p >= 0.67 && scrollCheck[2].active === '2', `Late scroll failed: ${JSON.stringify(scrollCheck[2])}`);
 
+    // Verify hero scroll parallax (--hero-p), active nav link tracking, and staggered card reveal
+    const scrollFxCheck = await evalJs(`(() => {
+      const hero = document.getElementById('hero');
+      const about = document.getElementById('about');
+      window.scrollTo({ top: Math.round(hero.offsetHeight * 0.6), behavior: 'instant' });
+      window.dispatchEvent(new Event('scroll'));
+      return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => {
+        const heroP = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hero-p'));
+        const aboutVisible = document.querySelector('#about .about-grid.reveal').classList.contains('is-visible');
+        window.scrollTo({ top: about.offsetTop + 120, behavior: 'instant' });
+        window.dispatchEvent(new Event('scroll'));
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const activeNav = document.querySelector('.nav-links a.is-active')?.getAttribute('href');
+          const whyCardDelay = getComputedStyle(document.querySelectorAll('#why .why-card')[2]).transitionDelay;
+          r({ heroP, aboutVisible, activeNav, whyCardDelay });
+        }));
+      })));
+    })()`);
+    assert.ok(scrollFxCheck.heroP > 0 && scrollFxCheck.heroP <= 1, `Expected --hero-p in (0, 1], got ${scrollFxCheck.heroP}`);
+    assert.equal(scrollFxCheck.aboutVisible, true, 'Expected #about .about-grid.reveal to receive .is-visible on scroll');
+    assert.equal(scrollFxCheck.activeNav, '#about', `Expected #about nav link to be active, got ${scrollFxCheck.activeNav}`);
+    assert.ok(parseFloat(scrollFxCheck.whyCardDelay) > 0, `Expected staggered transition-delay on 3rd why-card, got "${scrollFxCheck.whyCardDelay}"`);
+
     // Verify scroll top/bottom toggle button flips cleanly at bottom and top
     const scrollFabCheck = await evalJs(`(() => {
       const btn = document.getElementById('scroll-toggle');
