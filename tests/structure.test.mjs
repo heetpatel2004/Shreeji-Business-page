@@ -215,8 +215,11 @@ test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-
   assert.match(html, /Thursday:\s*Closed\s*\(Holiday\)/i);
   assert.match(html, /class="endgrain-ornament"\s+aria-hidden="true"/);
   assert.match(html, /<footer\s+id="site-footer"[\s\S]*Shreeji Timber Mart/);
+  assert.match(html, /class="whatsapp-fab"[^>]*href="https:\/\/wa\.me\/91\d{10}\?text=/);
+  assert.match(html, /class="whatsapp-fab"[^>]*aria-label=/);
 
   assert.match(css, /\.endgrain-ornament\s*\{[^}]*repeating-radial-gradient/);
+  assert.match(css, /\.whatsapp-fab\s*\{[^}]*position:\s*fixed/);
 });
 
 test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-only keyframes, and byte budget', () => {
