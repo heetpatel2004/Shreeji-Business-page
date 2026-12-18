@@ -1,0 +1,17 @@
+# Exclude non-public files when deploying static assets from the repo root
+.git/
+.github/
+.superpowers/
+.vscode/
+.chrome-qa-*/
+docs/
+tests/
+node_modules/
+
+*.md
+.gitignore
+.assetsignore
+wrangler.jsonc
+wrangler.toml
+package.json
+package-lock.json
