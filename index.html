@@ -13,7 +13,7 @@
     content="Seasoned Neem, Babul, Mango, Saag, and commercial plywood cut to size in Unad, Gujarat. Call or WhatsApp for a fast quote.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shreejitimbermart.example/">
-  <meta name="theme-color" content="#231710">
+  <meta name="theme-color" content="#166534">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,17 +52,18 @@
   <style>
     /* ANCHOR:CSS_TOKENS */
     :root {
-      --bg: #F4F1EA;
-      --surface: #EAE3D5;
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #F4F6F5;
       --surface-elevated: #FFFFFF;
-      --ink: #231710;
-      --ink-muted: #574437;
-      --amber: #B86B23;
-      --amber-ink: #8C4710;
-      --green: #1E4D38;
-      --green-hover: #163B2B;
-      --border: rgba(35, 23, 16, 0.14);
-      --shadow-color: rgba(35, 23, 16, 0.22);
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --amber: #D97706;
+      --amber-ink: #B45309;
+      --green: #166534;
+      --green-hover: #14532D;
+      --border: #E5E7EB;
+      --shadow-color: rgba(17, 24, 39, 0.12);
       --wood-light: #C68642;
       --wood-mid: #8D5524;
       --wood-dark: #4B2E16;
@@ -78,22 +79,6 @@
       --nav-h: 68px;
       --scroll-progress: 0;
       --hero-p: 0;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #18110C;
-        --surface: #241A13;
-        --surface-elevated: #2F231A;
-        --ink: #F2EDE4;
-        --ink-muted: #C8BCB0;
-        --amber: #E09346;
-        --amber-ink: #E09346;
-        --green: #246345;
-        --green-hover: #2D7A56;
-        --border: rgba(242, 237, 228, 0.14);
-        --shadow-color: rgba(0, 0, 0, 0.55);
-      }
     }
 
     /* ANCHOR:CSS_BASE */
@@ -247,7 +232,7 @@
     }
 
     .section-head h2 {
-      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-size: clamp(1.55rem, 2.6vw, 2.2rem);
     }
 
     .section-head p {
@@ -450,7 +435,7 @@
       width: min(620px, 90vw);
       aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--amber) 24%, transparent) 0%, transparent 68%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--green) 11%, transparent) 0%, transparent 68%);
       pointer-events: none;
       z-index: 0;
     }
@@ -483,7 +468,7 @@
     }
 
     .hero-copy h1 {
-      font-size: clamp(2.2rem, 5.2vw, 4.1rem);
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
     }
 
     .hero-lead {
@@ -700,7 +685,7 @@
     }
 
     .about-copy h2 {
-      font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+      font-size: clamp(1.55rem, 2.6vw, 2.2rem);
     }
 
     .about-copy p {
@@ -946,13 +931,6 @@
       color: var(--ink-muted);
     }
 
-    @media (prefers-color-scheme: dark) {
-      .why-icon {
-        background: color-mix(in srgb, var(--amber) 18%, transparent);
-        color: var(--amber);
-      }
-    }
-
     @media (max-width: 1024px) {
       .why-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1140,7 +1118,7 @@
     }
 
     .leadership-head h2 {
-      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-size: clamp(1.55rem, 2.6vw, 2.2rem);
     }
 
     .leadership-lead {
@@ -1158,13 +1136,6 @@
       letter-spacing: 0.14em;
       background: color-mix(in srgb, var(--green) 14%, transparent);
       color: var(--green);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .leadership-pill {
-        background: color-mix(in srgb, var(--amber) 18%, transparent);
-        color: var(--amber);
-      }
     }
 
     .leadership-grid {
@@ -1330,13 +1301,6 @@
       color: var(--green);
     }
 
-    @media (prefers-color-scheme: dark) {
-      .branch-card--hq .branch-badge {
-        background: color-mix(in srgb, var(--amber) 20%, transparent);
-        color: var(--amber);
-      }
-    }
-
     .branch-info {
       display: grid;
       gap: 0.3rem;
@@ -1347,13 +1311,8 @@
     }
 
     .branch-loc {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--amber-ink);
-    }
-
-    .branch-info p:last-child {
-      font-size: 0.92rem;
       color: var(--ink-muted);
     }
 
@@ -1361,6 +1320,53 @@
       .branches-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    /* === FAQ === */
+    .faq-list {
+      display: grid;
+      gap: 0.75rem;
+      max-width: 52rem;
+    }
+
+    .faq-item {
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.05rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      color: var(--green);
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-item p {
+      padding: 0 1.25rem 1.1rem;
+      font-size: 0.93rem;
+      color: var(--ink-muted);
     }
 
     /* === CONTACT US & FOOTER === */
@@ -1385,7 +1391,7 @@
     }
 
     .contact-copy h2 {
-      font-size: clamp(1.85rem, 3.6vw, 2.8rem);
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
     }
 
     .contact-actions {
@@ -1574,6 +1580,7 @@
       .js .about-grid .about-stat,
       .section-head .eyebrow::after,
       .nav-links a::after,
+      .faq-chevron,
       .process-step,
       .plank {
         transition: none;
@@ -1622,6 +1629,7 @@
           <li><a href="#how-we-work">How We Work</a></li>
           <li><a href="#leadership">Leadership</a></li>
           <li><a href="#branches">Branches</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
       <a class="btn btn--primary nav-cta" href="#contact">Get a quote</a>
@@ -1635,16 +1643,15 @@
         <div class="hero-copy">
           <p class="eyebrow">Shreeji Timber Mart · Unad, Gujarat</p>
           <h1 id="hero-title">Seasoned Timber &amp; Cut-to-Size Wood from Unad.</h1>
-          <p class="hero-lead">Reliable Neem, Babul, Mango, Saag, and structural plywood stocked dry, sawn accurately,
-            and dispatched straight to your site.</p>
+          <p class="hero-lead">Neem, Babul, Mango, Saag &amp; plywood cut to size and delivered across Gujarat.</p>
           <div class="hero-actions">
             <a class="btn btn--primary" href="#contact">Request Quote</a>
-            <a class="btn btn--secondary" href="#about">About Our Yard</a>
+            <a class="btn btn--secondary" href="#about">Explore Yard</a>
           </div>
           <p class="hero-meta">
-            <span>Seasoned yard stock</span>
-            <span>Custom saw sizing</span>
-            <span data-placeholder="client">25+ years serving across India</span>
+            <span>Seasoned Stock</span>
+            <span>Cut to Size</span>
+            <span data-placeholder="client">25+ Years Experience</span>
           </p>
         </div>
         <div class="hero-stage" aria-hidden="true">
@@ -1667,24 +1674,21 @@
       <div class="container about-grid reveal">
         <div class="about-copy">
           <p class="eyebrow">About Us</p>
-          <h2 id="about-title">Rooted in Unad, supplying timber that builds to last.</h2>
-          <p data-placeholder="client">Shreeji Timber Mart is a family-led timber yard in Unad, Gujarat serving local
-            contractors, furniture makers, and homeowners with carefully seasoned hardwood and graded wood.</p>
-          <p>Every beam, batten, and plank is graded by moisture and grain before sawing so crews receive straight,
-            workable lumber without costly site delays.</p>
+          <h2 id="about-title">Rooted in Unad. Built for lasting structures.</h2>
+          <p data-placeholder="client">Family-led timber yard in Unad, Mehsana supplying graded hardwood and plywood to builders, carpenters, and homeowners.</p>
         </div>
         <div class="about-stats">
           <div class="about-stat">
             <strong>Unad, Gujarat</strong>
-            <span>Central timber yard, sawmilling floor &amp; loading bay</span>
+            <span>Main yard &amp; sawmilling hub</span>
           </div>
           <div class="about-stat">
             <strong>Direct Order Transport</strong>
-            <span>Dedicated yard vehicles dispatched straight to your site or workshop</span>
+            <span>Yard fleet straight to your site</span>
           </div>
           <div class="about-stat">
             <strong>All Load Sizes Covered</strong>
-            <span>Scheduled tempo, tractor &amp; truck delivery for single frames to bulk site orders</span>
+            <span>Tempo, tractor &amp; truck dispatch</span>
           </div>
         </div>
       </div>
@@ -1712,39 +1716,39 @@
 
       <div class="container">
         <div class="species-heading reveal">
-          <h3>Timber &amp; Board Stock We Supply</h3>
-          <p>Four core hardwoods stocked in standard and custom sections, plus graded wood.</p>
+          <h3>Timber &amp; Board Stock</h3>
+          <p>Four core hardwoods plus graded wood sheets.</p>
         </div>
         <div class="species-grid">
           <article class="species-card reveal" data-tilt>
             <div class="swatch swatch--saag" aria-hidden="true"></div>
             <span class="species-tag">Door Frames · Joinery</span>
             <h4>Saag (Indian Teak)</h4>
-            <p>Dense, oil-rich grain for main doors, chowkhats, and heirloom furniture that lasts decades.</p>
+            <p>Main doors, chowkhats &amp; fine joinery.</p>
           </article>
           <article class="species-card reveal" data-tilt>
             <div class="swatch swatch--neem" aria-hidden="true"></div>
             <span class="species-tag">Rafters · Pest-Resistant</span>
             <h4>Neem</h4>
-            <p>Naturally bitter heartwood prized for interior framing, roof battens, and sturdy household frames.</p>
+            <p>Interior framing &amp; roof battens.</p>
           </article>
           <article class="species-card reveal" data-tilt>
             <div class="swatch swatch--babul" aria-hidden="true"></div>
             <span class="species-tag">Heavy Duty · Formwork</span>
             <h4>Babul</h4>
-            <p>Hard, high-impact acacia for construction supports, agricultural tools, and site bracing.</p>
+            <p>Site supports, bracing &amp; formwork.</p>
           </article>
           <article class="species-card reveal" data-tilt>
             <div class="swatch swatch--mango" aria-hidden="true"></div>
             <span class="species-tag">Furniture · Crates</span>
             <h4>Mango</h4>
-            <p>Workable light-toned hardwood suited for indoor cabinetry, panelling, and packaging crates.</p>
+            <p>Indoor cabinetry, panels &amp; crates.</p>
           </article>
         </div>
         <div class="plywood-bar reveal">
           <div>
             <strong>Commercial &amp; Marine Wood</strong>
-            <p>MR, BWR, and shuttering sheets in standard thicknesses, cut to sheet lists on request.</p>
+            <p>MR, BWR &amp; shuttering sheets cut to list.</p>
           </div>
           <a class="btn btn--secondary" href="#contact">Ask for Sheet Sizes</a>
         </div>
@@ -1766,7 +1770,7 @@
               <circle cx="12" cy="12" r="1.5" />
             </svg>
             <h3>Seasoned Stock</h3>
-            <p>Dry, stabilized lots stored under cover to minimize warping and shrinkage on site.</p>
+            <p>Dry, covered lots that resist warping.</p>
           </article>
           <article class="why-card reveal">
             <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -1774,7 +1778,7 @@
               <path d="M3 17h18M5 17l4-9 3 4 4-6 3 11" />
             </svg>
             <h3>Cut to Size</h3>
-            <p>Sawed cleanly to your carpenter or contractor measurement list before dispatch.</p>
+            <p>Precision sawed to your measurement list.</p>
           </article>
           <article class="why-card reveal">
             <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -1784,7 +1788,7 @@
               <circle cx="18" cy="18" r="2" />
             </svg>
             <h3>Reliable Delivery</h3>
-            <p>Timely dispatch from Unad so crews never wait idle for frames, rafters, or ply.</p>
+            <p>On-time yard dispatch across Gujarat.</p>
           </article>
           <article class="why-card reveal">
             <svg class="why-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -1792,7 +1796,7 @@
               <path d="M12 3v18M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 2.6 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3" />
             </svg>
             <h3>Fair Pricing</h3>
-            <p>Clear per-CFT and sheet rates directly from the yard with transparent grade selection.</p>
+            <p>Direct yard rates per CFT and sheet.</p>
           </article>
         </div>
       </div>
@@ -1816,15 +1820,15 @@
             <div class="process-steps">
               <div class="process-step is-active" data-step="0" aria-current="step">
                 <h3>1. Choose</h3>
-                <p>Select species, moisture grade, and section sizes matched to structural or joinery work.</p>
+                <p>Pick species, grade, and section sizes.</p>
               </div>
               <div class="process-step" data-step="1">
                 <h3>2. Cut</h3>
-                <p>Precision yard sawing to your exact beam lengths, battens, or shuttering sheet list.</p>
+                <p>Precision sawing to your exact list.</p>
               </div>
               <div class="process-step" data-step="2">
                 <h3>3. Deliver</h3>
-                <p>Bundled cleanly and loaded on schedule for Unad and nearby sites across Gujarat.</p>
+                <p>Bundled and dispatched on schedule.</p>
               </div>
             </div>
           </div>
@@ -1837,8 +1841,7 @@
         <div class="leadership-head reveal">
           <p class="leadership-pill">Our Leadership</p>
           <h2 id="leadership-title">A Legacy Built on Trust</h2>
-          <p class="leadership-lead">Strong roots. Shared values. A vision for the future — guided by experience, driven by
-            the next generation.</p>
+          <p class="leadership-lead">Experience-guided. Next-generation driven.</p>
         </div>
 
         <article class="leader-card leader-card--lead reveal">
@@ -1846,7 +1849,7 @@
           <div class="leader-info">
             <span class="leader-role">Founder &amp; Chairman</span>
             <h3>Mr. Virjibhai Devjibhai Nakrani</h3>
-            <p>Father &amp; Founder — The visionary behind our legacy.</p>
+            <p>Father &amp; Founder.</p>
           </div>
         </article>
 
@@ -1867,7 +1870,7 @@
             <div class="leader-info">
               <span class="leader-role">Managing Director</span>
               <h3>Mr. Vipulbhai Virjibhai Nakrani</h3>
-              <p>Leads overall company direction, strategic planning, and yard growth.</p>
+              <p>Strategy &amp; yard growth.</p>
             </div>
           </article>
           <article class="leader-card reveal">
@@ -1875,7 +1878,7 @@
             <div class="leader-info">
               <span class="leader-role">Business &amp; Transportation Operations</span>
               <h3>Mr. Dharmendrabhai Virjibhai Nakrani</h3>
-              <p>Manages all business operations, yard dispatch, and order transportation.</p>
+              <p>Operations &amp; order transport.</p>
             </div>
           </article>
           <article class="leader-card reveal">
@@ -1883,7 +1886,7 @@
             <div class="leader-info">
               <span class="leader-role">Business Relations</span>
               <h3>Mr. Vishnubhai Virjibhai Nakrani</h3>
-              <p>Manages builder, contractor, and long-term customer relationships.</p>
+              <p>Builder &amp; client relations.</p>
             </div>
           </article>
           <article class="leader-card reveal">
@@ -1891,7 +1894,7 @@
             <div class="leader-info">
               <span class="leader-role">IT &amp; Digital Operations</span>
               <h3>Mr. Tulsidas Virjibhai Nakrani</h3>
-              <p>Manages IT systems, digital workflows, and technical operations.</p>
+              <p>IT &amp; digital workflows.</p>
             </div>
           </article>
         </div>
@@ -1902,8 +1905,7 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Our Branches</p>
-          <h2 id="branches-title">Four timber yards &amp; mills across Mehsana District.</h2>
-          <p>Headquartered in Unad with sister yards and sawmilling units across Mehsana District, Gujarat for faster stock availability and dispatch.</p>
+          <h2 id="branches-title">Four yards &amp; mills across Mehsana District.</h2>
         </div>
         <div class="branches-grid">
           <article class="branch-card branch-card--hq reveal">
@@ -1921,7 +1923,6 @@
             <div class="branch-info">
               <h3>Shreeji Timber Mart</h3>
               <p class="branch-loc">Unad, Mehsana District, Gujarat</p>
-              <p>Main headquarters, seasoned hardwood yard, customer quoting desk, and primary dispatch hub.</p>
             </div>
           </article>
 
@@ -1939,7 +1940,6 @@
             <div class="branch-info">
               <h3>Shreeji Woods</h3>
               <p class="branch-loc">Khanpur, Mehsana District, Gujarat</p>
-              <p>Regional timber stock yard serving nearby towns, builders, and carpenter workshops around Khanpur.</p>
             </div>
           </article>
 
@@ -1957,7 +1957,6 @@
             <div class="branch-info">
               <h3>Shreeji Wood Industries</h3>
               <p class="branch-loc">Sipor, Mehsana District, Gujarat</p>
-              <p>Heavy log processing, band-saw sizing, and bulk structural timber preparation in Sipor.</p>
             </div>
           </article>
 
@@ -1976,9 +1975,54 @@
             <div class="branch-info">
               <h3>Umiya Wood Industries</h3>
               <p class="branch-loc">Kheralu GIDC, Mehsana District, Gujarat</p>
-              <p>GIDC industrial timber unit supporting commercial orders, crates, and cut-to-size supplies.</p>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Quick answers before you order.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>
+              <span>What timber species and wood sheets do you supply?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>We stock seasoned Saag (Indian Teak), Neem, Babul, and Mango timber alongside MR, BWR, and shuttering wood sheets.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span>Do you saw timber to custom measurements?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>Yes. Share your beam, batten, chowkhat, or sheet size list and our sawmill cuts it accurately before dispatch.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span>Do you offer site transport for orders?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>Yes. Our yard transport delivers single frames to bulk site loads by tempo, tractor, and truck across Mehsana and Gujarat.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span>What are your working hours and weekly holiday?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>We are open Monday to Sunday, 8:30 AM to 7:00 PM. Thursday is our weekly holiday (closed).</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>
+              <span>How do I get a quick quote?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>Call +91 90991 40006, send your measurement list on WhatsApp, or visit our Unad headquarters.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -1988,9 +2032,8 @@
         <div class="contact-card reveal">
           <div class="contact-copy">
             <p class="eyebrow">Contact Us</p>
-            <h2 id="contact-title">Send your wood list or visit our Unad yard.</h2>
-            <p>Share sizes, species, and quantity on WhatsApp or call directly for same-day stock availability and
-              rates.</p>
+            <h2 id="contact-title">Send your wood list or visit Unad yard.</h2>
+            <p>Message on WhatsApp or call for today's stock and rates.</p>
             <div class="contact-actions">
               <a class="btn btn--primary" href="tel:+919099140006" data-placeholder="client">Call +91 90991 40006</a>
               <a class="btn btn--secondary"
@@ -2027,6 +2070,7 @@
         <a href="#how-we-work">How We Work</a>
         <a href="#leadership">Our Leadership</a>
         <a href="#branches">Our Branches</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact Us</a>
       </div>
     </div>

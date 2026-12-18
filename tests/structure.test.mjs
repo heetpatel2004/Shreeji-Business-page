@@ -27,7 +27,10 @@ test('Phase 1: Foundation markup, fonts, tokens, light/dark themes, and focus st
     assert.ok(css.includes(token), `Missing CSS token ${token}`);
   }
 
-  assert.match(css, /@media\s*\(prefers-color-scheme:\s*dark\)/);
+  assert.match(css, /color-scheme:\s*light/);
+  assert.match(css, /--bg:\s*#FFFFFF/i);
+  assert.match(css, /--green:\s*#166534/i);
+  assert.doesNotMatch(css, /prefers-color-scheme:\s*dark/);
   assert.match(css, /:focus-visible\s*\{[^}]*outline:/);
 });
 
@@ -38,7 +41,7 @@ test('Phase 2: Header sticky nav, sequential anchors, progress bar scaleX, and s
 
   assert.match(html, /id="scroll-progress"/);
   assert.match(html, /<nav\s+aria-label="Primary"/);
-  assert.match(html, /href="#about"[\s\S]*href="#why"[\s\S]*href="#how-we-work"[\s\S]*href="#leadership"[\s\S]*href="#branches"/);
+  assert.match(html, /href="#about"[\s\S]*href="#why"[\s\S]*href="#how-we-work"[\s\S]*href="#leadership"[\s\S]*href="#branches"[\s\S]*href="#faq"/);
   assert.match(html, /href="#contact"[^>]*>Get a quote</i);
 
   assert.match(css, /\.scroll-progress\s*\{[^}]*scaleX\(var\(--scroll-progress\)\)/);
@@ -61,6 +64,7 @@ test('Phase 3: Hero headline, dual CTAs, load-in animation, ambient glow, and si
   assert.match(html, /class="hero-stage"/);
 
   assert.match(css, /#hero\s*\{[^}]*min-height:\s*calc\(100svh - var\(--nav-h\)\)/);
+  assert.match(css, /\.hero-copy h1\s*\{[^}]*clamp\(1\.85rem,\s*3\.4vw,\s*2\.85rem\)/);
   assert.match(css, /\.hero-glow\b/);
   assert.match(css, /@keyframes hero-rise/);
 });
@@ -232,6 +236,30 @@ test('Phase 10b: Our Branches section with 4 Mehsana district branches and illus
 
   assert.match(css, /\.branches-grid\s*\{[^}]*grid-template-columns:\s*repeat\(2,/);
   assert.match(css, /\.branch-media\b/);
+
+  const branchInfos = [...secHtml.matchAll(/<div class="branch-info">([\s\S]*?)<\/div>/g)];
+  assert.equal(branchInfos.length, 4, 'Expected 4 .branch-info blocks');
+  for (const [, info] of branchInfos) {
+    const pCount = (info.match(/<p\b/g) || []).length;
+    assert.equal(pCount, 1, 'Each branch card should keep only the location paragraph');
+    assert.match(info, /<p class="branch-loc">/);
+  }
+});
+
+test('Phase 10c: FAQ section with 5 native accordion items between Branches and Contact', () => {
+  const html = readHtml();
+  const css = extractStyle(html);
+
+  const faqMatch = html.match(/<section\s+id="faq"[\s\S]*?<\/section>/);
+  assert.ok(faqMatch, 'Expected #faq section');
+  const faqHtml = faqMatch[0];
+
+  const items = faqHtml.match(/<details\s+class="faq-item[^"]*"/g) || [];
+  assert.equal(items.length, 5, 'Expected 5 FAQ accordion items');
+  assert.match(faqHtml, /Thursday/i);
+  assert.match(faqHtml, /delivery|transport/i);
+  assert.match(css, /\.faq-list\b/);
+  assert.match(css, /\.faq-item\[open\]/);
 });
 
 test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-grain, and sequential Footer', () => {
@@ -270,6 +298,7 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
     '<section id="how-we-work"',
     '<section id="leadership"',
     '<section id="branches"',
+    '<section id="faq"',
     '<section id="contact"',
     '<footer id="site-footer"'
   ];

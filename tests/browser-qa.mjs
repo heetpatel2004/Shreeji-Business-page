@@ -111,8 +111,8 @@ async function run() {
     const scrollPaddingTop = await evalJs('parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)');
     assert.ok(scrollPaddingTop >= 72, `Expected scroll-padding-top to clear 68px sticky header, got ${scrollPaddingTop}px`);
 
-    // Verify sequential vertical order of all 9 top-level bands
-    const tops = await evalJs(`['site-nav','hero','about','why','how-we-work','leadership','branches','contact','site-footer'].map((id) => {
+    // Verify sequential vertical order of all 10 top-level bands
+    const tops = await evalJs(`['site-nav','hero','about','why','how-we-work','leadership','branches','faq','contact','site-footer'].map((id) => {
       const el = document.getElementById(id);
       return el ? el.getBoundingClientRect().top + window.scrollY : -1;
     })`);
@@ -210,14 +210,14 @@ async function run() {
       window.dispatchEvent(new Event('scroll'));
       return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => {
         const heroP = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hero-p'));
-        const aboutVisible = document.querySelector('#about .about-grid.reveal').classList.contains('is-visible');
         window.scrollTo({ top: about.offsetTop + 120, behavior: 'instant' });
         window.dispatchEvent(new Event('scroll'));
-        requestAnimationFrame(() => requestAnimationFrame(() => {
+        setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+          const aboutVisible = document.querySelector('#about .about-grid.reveal').classList.contains('is-visible');
           const activeNav = document.querySelector('.nav-links a.is-active')?.getAttribute('href');
           const whyCardDelay = getComputedStyle(document.querySelectorAll('#why .why-card')[2]).transitionDelay;
           r({ heroP, aboutVisible, activeNav, whyCardDelay });
-        }));
+        })), 50);
       })));
     })()`);
     assert.ok(scrollFxCheck.heroP > 0 && scrollFxCheck.heroP <= 1, `Expected --hero-p in (0, 1], got ${scrollFxCheck.heroP}`);
@@ -286,15 +286,26 @@ async function run() {
       assert.ok(s.top >= 68 && s.bottom <= 640, `Expected .process-step ${s.step} to fit inside 360x640 viewport below header, got ${JSON.stringify(s)}`);
     }
 
-    // Verify prefers-color-scheme: dark smoke check
+    // Verify FAQ native accordion toggles open on click
+    const faqCheck = await evalJs(`(() => {
+      const first = document.querySelector('#faq .faq-item');
+      const wasOpen = first.open;
+      first.querySelector('summary').click();
+      const isOpenAfter = first.open;
+      first.open = wasOpen;
+      return { wasOpen, isOpenAfter };
+    })()`);
+    assert.equal(faqCheck.isOpenAfter, !faqCheck.wasOpen, 'FAQ accordion should toggle open/closed on click');
+
+    // Verify light theme stays Pure White (#FFFFFF) even when OS dark mode is emulated
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
     await new Promise((r) => setTimeout(r, 150));
-    const darkThemeState = await evalJs(`({
+    const lightLockState = await evalJs(`({
       bgToken: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim().toUpperCase(),
       bodyBg: getComputedStyle(document.body).backgroundColor
     })`);
-    assert.equal(darkThemeState.bgToken, '#18110C', `Expected dark --bg token #18110C, got ${darkThemeState.bgToken}`);
-    assert.equal(darkThemeState.bodyBg, 'rgb(24, 17, 12)', `Expected dark body background rgb(24, 17, 12), got ${darkThemeState.bodyBg}`);
+    assert.equal(lightLockState.bgToken, '#FFFFFF', `Expected light --bg token #FFFFFF, got ${lightLockState.bgToken}`);
+    assert.equal(lightLockState.bodyBg, 'rgb(255, 255, 255)', `Expected light body background rgb(255, 255, 255), got ${lightLockState.bodyBg}`);
     assertNoConsoleErrors();
 
     // Verify prefers-reduced-motion: reduce reload, immediate reveal visibility, static --p, and suppressed tilt
