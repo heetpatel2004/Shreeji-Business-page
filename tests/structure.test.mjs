@@ -274,6 +274,7 @@ test('Phase 11: Contact Us CTA with tel, WhatsApp, Unad address, decorative end-
   assert.match(html, /Thursday:\s*Closed\s*\(Holiday\)/i);
   assert.match(html, /class="endgrain-ornament"\s+aria-hidden="true"/);
   assert.match(html, /<footer\s+id="site-footer"[\s\S]*Shreeji Timber Mart/);
+  assert.match(html, /<footer\s+id="site-footer"[\s\S]*Developed by[\s\S]*Shreeji Softech/);
   assert.match(html, /class="whatsapp-fab"[^>]*href="https:\/\/wa\.me\/91\d{10}\?text=/);
   assert.match(html, /class="whatsapp-fab"[^>]*aria-label=/);
 

@@ -1457,6 +1457,20 @@
       align-items: center;
     }
 
+    .footer-meta p {
+      margin: 0;
+    }
+
+    .footer-meta .footer-credit {
+      margin-top: 0.25rem;
+      font-size: 0.82rem;
+    }
+
+    .footer-credit strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
@@ -2063,7 +2077,10 @@
   <!-- ANCHOR:FOOTER -->
   <footer id="site-footer">
     <div class="container footer-inner">
-      <p>&copy; 2026 Shreeji Timber Mart · Unad, Gujarat</p>
+      <div class="footer-meta">
+        <p>&copy; 2026 Shreeji Timber Mart · Unad, Gujarat</p>
+        <p class="footer-credit">Developed by <strong>Shreeji Softech</strong></p>
+      </div>
       <div class="footer-links">
         <a href="#about">About Us</a>
         <a href="#why">Why Choose Us</a>
