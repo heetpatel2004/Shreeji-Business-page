@@ -166,7 +166,7 @@ async function run() {
       return { x: r.left + r.width * 0.85, y: r.top + r.height * 0.25 };
     })()`);
     await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: stageRect.x, y: stageRect.y });
-    const tiltVal = await evalJs(`document.querySelector('.beam-tilt').style.getPropertyValue('--tilt-y')`);
+    const tiltVal = await evalJs(`document.querySelector('.hero-showcase').style.getPropertyValue('--tilt-y')`);
     assert.ok(parseFloat(tiltVal) !== 0, `Expected non-zero --tilt-y on hover, got "${tiltVal}"`);
 
     // Verify initial scroll state and scroll-driven --p and 34% / 67% step transitions in #how-we-work
@@ -327,19 +327,19 @@ async function run() {
       return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => {
         const aboutGrid = document.querySelector('.about-grid.reveal');
         const plankStage = document.querySelector('.plank-stage');
-        const beamTilt = document.querySelector('.beam-tilt');
+        const showcase = document.querySelector('.hero-showcase');
         r({
-          beamAnim: getComputedStyle(document.querySelector('.beam')).animationName,
+          showcaseAnim: getComputedStyle(showcase).animationName,
           aboutHasVisible: aboutGrid.classList.contains('is-visible'),
           aboutOpacity: getComputedStyle(aboutGrid).opacity,
           pComputed: getComputedStyle(plankStage).getPropertyValue('--p').trim(),
           pInline: plankStage.style.getPropertyValue('--p'),
-          tiltYInline: beamTilt.style.getPropertyValue('--tilt-y'),
-          tiltYComputed: getComputedStyle(beamTilt).getPropertyValue('--tilt-y').trim()
+          tiltYInline: showcase.style.getPropertyValue('--tilt-y'),
+          tiltYComputed: getComputedStyle(showcase).getPropertyValue('--tilt-y').trim()
         });
       })));
     })()`);
-    assert.equal(reducedMotionState.beamAnim, 'none', 'Beam animation should disable under reduced motion');
+    assert.equal(reducedMotionState.showcaseAnim, 'none', 'Hero showcase float animation should disable under reduced motion');
     assert.equal(reducedMotionState.aboutHasVisible, true, '.about-grid.reveal should receive .is-visible immediately under reduced motion');
     assert.equal(reducedMotionState.aboutOpacity, '1', '.about-grid.reveal opacity should be 1 immediately under reduced motion');
     assert.equal(reducedMotionState.pComputed, '0.45', `--p should remain 0.45 on scroll under reduced motion, got ${reducedMotionState.pComputed}`);
@@ -377,6 +377,7 @@ async function run() {
     }
     if (chrome.exitCode === null) chrome.kill();
     await Promise.race([chromeExit, new Promise((r) => setTimeout(r, 3000))]);
+    server.closeAllConnections?.();
     await new Promise((r) => server.close(r));
     await fs.promises.rm(userDataDir, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 });
   }

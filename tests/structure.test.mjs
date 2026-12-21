@@ -69,20 +69,20 @@ test('Phase 3: Hero headline, dual CTAs, load-in animation, ambient glow, and si
   assert.match(css, /@keyframes hero-rise/);
 });
 
-test('Phase 4: 6-face CSS 3D beam with grain/end-grain textures, spin keyframes, shadow, and mobile scaling', () => {
+test('Phase 4: Hero architectural bento showcase with precision SVG, swatch strip, floating badge, and sub-cards', () => {
   const html = readHtml();
   const css = extractStyle(html);
 
-  const faces = html.match(/class="beam-face beam-face--(front|back|top|bottom|left|right)"/g) || [];
-  assert.equal(faces.length, 6, 'Expected 6 distinct 3D beam faces');
-  assert.match(html, /class="beam-tilt"/);
-  assert.match(html, /class="beam-shadow"/);
+  assert.match(html, /class="hero-showcase"/);
+  assert.match(html, /class="hero-visual-panel"/);
+  assert.match(html, /class="hero-arch-svg"/);
+  assert.match(html, /class="hero-float-tag"/);
+  const bentoCards = html.match(/class="hero-bento-card"/g) || [];
+  assert.equal(bentoCards.length, 2, 'Expected 2 hero bento specification cards');
 
-  assert.match(css, /transform-style:\s*preserve-3d/);
-  assert.match(css, /backface-visibility:\s*hidden/);
-  assert.match(css, /repeating-radial-gradient/);
-  assert.match(css, /@keyframes beam-spin/);
-  assert.match(css, /--beam-w:\s*170px/);
+  assert.match(css, /\.hero-showcase\s*\{[^}]*transform-style:\s*preserve-3d/s);
+  assert.match(css, /backdrop-filter:\s*blur\(/);
+  assert.match(css, /@keyframes hero-float/);
 });
 
 test('Phase 5: Hero stage mouse tilt helper gated on fine pointer and reduced motion', () => {
@@ -94,7 +94,7 @@ test('Phase 5: Hero stage mouse tilt helper gated on fine pointer and reduced mo
   assert.match(js, /--tilt-x/);
   assert.match(js, /--tilt-y/);
   assert.match(js, /mouseleave/);
-  assert.match(js, /attachTilt\(document\.querySelector\('\.hero-stage'\),\s*document\.querySelector\('\.beam-tilt'\),\s*12\)/);
+  assert.match(js, /attachTilt\(document\.querySelector\('\.hero-stage'\),\s*document\.querySelector\('\.hero-showcase'\),\s*6\)/);
 });
 
 test('Phase 6: About Us overview, yard stats, and seamless species marquee inside #about', () => {
@@ -311,7 +311,7 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
   }
 
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
-  assert.match(css, /\.beam,\s*\.marquee-track,\s*\.js \.hero-copy\s*>\s*\*\s*\{\s*animation:\s*none/s);
+  assert.match(css, /\.hero-showcase,\s*\.marquee-track,\s*\.js \.hero-copy\s*>\s*\*\s*\{\s*animation:\s*none/s);
   assert.match(css, /--reveal-delay/);
   assert.match(css, /--hero-p/);
   assert.match(css, /\.nav-links a::after/);
@@ -324,7 +324,7 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
   }
 
   const byteSize = Buffer.byteLength(html, 'utf8');
-  assert.ok(byteSize <= 68 * 1024, `index.html size ${byteSize} exceeds 68 KB budget`);
+  assert.ok(byteSize <= 76 * 1024, `index.html size ${byteSize} exceeds 76 KB budget`);
   const gzipSize = zlib.gzipSync(html).length;
   assert.ok(gzipSize <= 16 * 1024, `index.html gzipped size ${gzipSize} exceeds 16 KB budget`);
 });

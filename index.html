@@ -545,123 +545,154 @@
       }
     }
 
-    /* === 3D TIMBER BEAM === */
+    /* === HERO ARCHITECTURAL BENTO SHOWCASE === */
     .hero-stage {
-      --beam-w: 256px;
-      --beam-h: 82px;
-      --beam-d: 82px;
       --tilt-x: 0deg;
       --tilt-y: 0deg;
     }
 
-    .beam-tilt {
+    .hero-showcase {
+      position: relative;
+      width: min(100%, 490px);
+      display: grid;
+      gap: 0.85rem;
+      padding: 1rem;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 64px -28px var(--shadow-color), 0 4px 14px -6px rgba(17, 24, 39, 0.06);
       transform-style: preserve-3d;
       transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
       transition: transform 0.35s var(--ease-out);
+      animation: hero-float 7s ease-in-out infinite;
     }
 
-    .beam {
+    .hero-visual-panel {
       position: relative;
-      width: var(--beam-w);
-      height: var(--beam-h);
-      transform-style: preserve-3d;
-      animation: beam-spin 18s linear infinite;
+      border-radius: 16px;
+      background-color: var(--surface-elevated);
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border: 1px solid var(--border);
+      padding: 1.05rem 1.1rem 0.9rem;
+      overflow: hidden;
     }
 
-    .beam-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 2px;
-      background-color: var(--wood-mid);
-      background-image:
-        repeating-linear-gradient(3deg,
-          transparent 0 6px,
-          rgba(35, 23, 16, 0.18) 6px 8px,
-          transparent 8px 15px,
-          rgba(255, 224, 178, 0.08) 15px 17px),
-        linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 55%, var(--wood-dark) 100%);
-      box-shadow: inset 0 0 0 1px rgba(35, 23, 16, 0.25);
+    .hero-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
     }
 
-    .beam-face--front {
-      transform: rotateY(0deg) translateZ(calc(var(--beam-d) / 2));
+    .hero-panel-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
     }
 
-    .beam-face--back {
-      transform: rotateY(180deg) translateZ(calc(var(--beam-d) / 2));
-      filter: brightness(0.86);
+    .hero-swatches {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
     }
 
-    .beam-face--top {
-      height: var(--beam-d);
-      top: calc((var(--beam-h) - var(--beam-d)) / 2);
-      transform: rotateX(90deg) translateZ(calc(var(--beam-h) / 2));
-      filter: brightness(1.1);
-    }
-
-    .beam-face--bottom {
-      height: var(--beam-d);
-      top: calc((var(--beam-h) - var(--beam-d)) / 2);
-      transform: rotateX(-90deg) translateZ(calc(var(--beam-h) / 2));
-      filter: brightness(0.72);
-    }
-
-    .beam-face--right,
-    .beam-face--left {
-      width: var(--beam-d);
-      left: calc((var(--beam-w) - var(--beam-d)) / 2);
-      background-color: var(--ring-mid);
-      background-image:
-        repeating-radial-gradient(circle at 58% 44%,
-          var(--ring-light) 0 3px,
-          var(--ring-mid) 3px 6px,
-          var(--ring-dark) 6px 8px);
-    }
-
-    .beam-face--right {
-      transform: rotateY(90deg) translateZ(calc(var(--beam-w) / 2));
-      filter: brightness(1.04);
-    }
-
-    .beam-face--left {
-      transform: rotateY(-90deg) translateZ(calc(var(--beam-w) / 2));
-      filter: brightness(0.82);
-    }
-
-    .beam-shadow {
-      width: calc(var(--beam-w) * 0.92);
-      height: 26px;
-      margin-top: 2.2rem;
+    .hero-swatches span {
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, var(--shadow-color) 0%, transparent 72%);
-      transform: scaleX(1.04);
+      border: 1px solid rgba(17, 24, 39, 0.14);
     }
 
-    @keyframes beam-spin {
-      0% {
-        transform: rotateX(-16deg) rotateY(0deg) rotateZ(-4deg);
+    .hero-arch-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-float-tag {
+      position: absolute;
+      right: 1rem;
+      bottom: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px -8px var(--shadow-color);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-float-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 18%, transparent);
+    }
+
+    .hero-bento-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .hero-bento-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .hero-bento-icon {
+      width: 34px;
+      height: 34px;
+      padding: 7px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--green) 10%, var(--surface));
+      color: var(--green);
+      flex: none;
+    }
+
+    .hero-bento-card strong {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .hero-bento-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 0.1rem;
+    }
+
+    @keyframes hero-float {
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
       }
 
       50% {
-        transform: rotateX(10deg) rotateY(180deg) rotateZ(4deg);
-      }
-
-      100% {
-        transform: rotateX(-16deg) rotateY(360deg) rotateZ(-4deg);
+        transform: translate3d(0, -6px, 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
       }
     }
 
-    @media (max-width: 860px) {
-      .hero-stage {
-        --beam-w: 170px;
-        --beam-h: 58px;
-        --beam-d: 58px;
-      }
-
-      .beam-shadow {
-        margin-top: 1.4rem;
-        height: 20px;
+    @media (max-width: 520px) {
+      .hero-bento-row {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1606,14 +1637,10 @@
         scroll-behavior: auto;
       }
 
-      .beam,
+      .hero-showcase,
       .marquee-track,
       .js .hero-copy>* {
         animation: none;
-      }
-
-      .beam {
-        transform: rotateX(-16deg) rotateY(-28deg);
       }
 
       .btn,
@@ -1622,7 +1649,7 @@
       .whatsapp-fab,
       .species-card,
       .js .species-card.reveal.is-visible,
-      .beam-tilt,
+      .hero-showcase,
       .js .reveal,
       .js .about-grid .about-stat,
       .section-head .eyebrow::after,
@@ -1702,17 +1729,75 @@
           </p>
         </div>
         <div class="hero-stage" aria-hidden="true">
-          <div class="beam-tilt">
-            <div class="beam">
-              <div class="beam-face beam-face--front"></div>
-              <div class="beam-face beam-face--back"></div>
-              <div class="beam-face beam-face--top"></div>
-              <div class="beam-face beam-face--bottom"></div>
-              <div class="beam-face beam-face--right"></div>
-              <div class="beam-face beam-face--left"></div>
+          <div class="hero-showcase">
+            <div class="hero-visual-panel">
+              <div class="hero-panel-head">
+                <span class="hero-panel-tag">Timber Mill &amp; Supply</span>
+                <div class="hero-swatches">
+                  <span style="background:linear-gradient(135deg,#C48741,#6B421D)"></span>
+                  <span style="background:linear-gradient(135deg,#D5A05E,#8F5422)"></span>
+                  <span style="background:linear-gradient(135deg,#8F562F,#40220E)"></span>
+                  <span style="background:linear-gradient(135deg,#D9B684,#967042)"></span>
+                </div>
+              </div>
+              <svg class="hero-arch-svg" viewBox="0 0 420 190" fill="none">
+                <defs>
+                  <linearGradient id="plankA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#DDA35D" />
+                    <stop offset="100%" stop-color="#8D5524" />
+                  </linearGradient>
+                  <linearGradient id="plankB" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#C68642" />
+                    <stop offset="100%" stop-color="#5B3719" />
+                  </linearGradient>
+                </defs>
+                <path d="M24 34h170M24 156h170M32 26v138" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3 3" />
+                <path d="M52 54l168-22 30 18-168 22z" fill="#E8C089" />
+                <path d="M52 54l30 18v26l-30-18z" fill="#6F411B" />
+                <path d="M82 72l168-22v26L82 98z" fill="url(#plankA)" />
+                <path d="M62 98l176-23 30 18-176 23z" fill="#D59A57" />
+                <path d="M62 98l30 18v28l-30-18z" fill="#5B3719" />
+                <path d="M92 116l176-23v28L92 144z" fill="url(#plankB)" />
+                <path d="M102 82l136-18M112 126l144-19" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+                <circle cx="332" cy="92" r="56" fill="#F4F6F5" stroke="#E5E7EB" stroke-width="1.5" />
+                <circle cx="332" cy="92" r="44" fill="#DDA35D" />
+                <circle cx="332" cy="92" r="35" fill="none" stroke="#9D622D" stroke-width="2.5" />
+                <circle cx="332" cy="92" r="25" fill="none" stroke="#5B3719" stroke-width="2" />
+                <circle cx="332" cy="92" r="15" fill="none" stroke="#9D622D" stroke-width="2" />
+                <circle cx="332" cy="92" r="6" fill="#5B3719" />
+                <path d="M332 28v12M332 144v12M268 92h12M384 92h12" stroke="#166534" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+              <div class="hero-float-tag">
+                <span class="hero-float-dot"></span>
+                <span>Unad HQ · Ready Stock</span>
+              </div>
+            </div>
+            <div class="hero-bento-row">
+              <div class="hero-bento-card">
+                <svg class="hero-bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 7 7 21l-4-4L17 3z" />
+                  <path d="m14 6 4 4M11 9l2 2M8 12l2 2" />
+                </svg>
+                <div>
+                  <strong>Custom Cut Sizes</strong>
+                  <span>Mill-finished orders</span>
+                </div>
+              </div>
+              <div class="hero-bento-card">
+                <svg class="hero-bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                  <path d="M15 18H9" />
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+                <div>
+                  <strong>Direct Dispatch</strong>
+                  <span>4 Mehsana branches</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="beam-shadow"></div>
         </div>
       </div>
     </section>
@@ -2271,7 +2356,7 @@
           window.scrollTo({ top: targetTop, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         });
       }
-      attachTilt(document.querySelector('.hero-stage'), document.querySelector('.beam-tilt'), 12);
+      attachTilt(document.querySelector('.hero-stage'), document.querySelector('.hero-showcase'), 6);
       document.querySelectorAll('[data-tilt]').forEach((card) => attachTilt(card, card, 7));
 
       const revealEls = document.querySelectorAll('.reveal');
