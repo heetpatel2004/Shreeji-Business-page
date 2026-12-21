@@ -7,7 +7,7 @@ import { spawn } from 'node:child_process';
 
 const ROOT = process.cwd();
 const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const MIME = { '.html': 'text/html; charset=utf-8', '.xml': 'application/xml', '.txt': 'text/plain', '.webp': 'image/webp' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.xml': 'application/xml', '.txt': 'text/plain', '.webp': 'image/webp', '.jpeg': 'image/jpeg', '.jpg': 'image/jpeg', '.png': 'image/png' };
 
 function startStaticServer() {
   const server = http.createServer((req, res) => {
@@ -247,6 +247,20 @@ async function run() {
     assert.equal(scrollFabCheck.topLabel, 'Scroll to bottom');
     assert.equal(scrollFabCheck.atBottomUp, true, 'Scroll button should point up at bottom');
     assert.equal(scrollFabCheck.bottomLabel, 'Scroll to top');
+
+    const founderImgCheck = await evalJs(`(() => {
+      const img = document.querySelector('#leadership .leader-card--lead img');
+      if (!img) return null;
+      img.scrollIntoView({ behavior: 'instant', block: 'center' });
+      return new Promise((r) => {
+        const done = () => r({ src: img.getAttribute('src'), complete: img.complete, naturalWidth: img.naturalWidth });
+        if (img.complete && img.naturalWidth > 0) return done();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+        setTimeout(done, 2000);
+      });
+    })()`);
+    assert.ok(founderImgCheck && founderImgCheck.complete && founderImgCheck.naturalWidth > 0, `Expected founder image to load, got ${JSON.stringify(founderImgCheck)}`);
 
     // Verify 360px mobile layout and 360x640 #how-we-work sticky fold fit
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 800, deviceScaleFactor: 2, mobile: true });

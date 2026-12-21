@@ -1221,6 +1221,7 @@
       width: 72px;
       height: 72px;
       border-radius: 50%;
+      overflow: hidden;
       display: grid;
       place-items: center;
       font-family: var(--font-display);
@@ -1237,9 +1238,16 @@
     }
 
     .leader-card--lead .leader-avatar {
-      width: 88px;
-      height: 88px;
+      width: 96px;
+      height: 96px;
       font-size: 1.35rem;
+    }
+
+    .leader-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
     }
 
     .leader-info {
@@ -1977,7 +1985,11 @@
         </div>
 
         <article class="leader-card leader-card--lead reveal">
-          <div class="leader-avatar" aria-hidden="true">VN</div>
+          <div class="leader-avatar">
+            <img class="leader-photo" src="images/dada.jpeg"
+              alt="Mr. Virjibhai Devjibhai Nakrani, Founder &amp; Chairman"
+              width="96" height="96" loading="lazy" decoding="async">
+          </div>
           <div class="leader-info">
             <span class="leader-role">Founder &amp; Chairman</span>
             <h3>Mr. Virjibhai Devjibhai Nakrani</h3>

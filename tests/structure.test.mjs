@@ -189,6 +189,7 @@ test('Phase 10: Our Leadership 2-tier layout (centered Founder + 2x2 Next Genera
 
   const avatars = secHtml.match(/class="leader-avatar"/g) || [];
   assert.equal(avatars.length, 5, 'Expected 5 leader avatars');
+  assert.match(secHtml, /<img[^>]*src="images\/dada\.jpeg"/);
 
   const orderedNames = [
     'Mr. Virjibhai Devjibhai Nakrani',
