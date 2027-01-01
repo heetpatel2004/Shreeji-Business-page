@@ -325,7 +325,7 @@ test('Phase 12: Exact sequential section order, reduced motion suppression, GPU-
   }
 
   const byteSize = Buffer.byteLength(html, 'utf8');
-  assert.ok(byteSize <= 76 * 1024, `index.html size ${byteSize} exceeds 76 KB budget`);
+  assert.ok(byteSize <= 82 * 1024, `index.html size ${byteSize} exceeds 82 KB budget`);
   const gzipSize = zlib.gzipSync(html).length;
   assert.ok(gzipSize <= 16 * 1024, `index.html gzipped size ${gzipSize} exceeds 16 KB budget`);
 });

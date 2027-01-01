@@ -41,12 +41,10 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23231710'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23E09346' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='none' stroke='%23E09346' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23E09346'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
   </noscript>
   <script>document.documentElement.classList.add('js');</script>
   <style>
@@ -64,13 +62,15 @@
       --green-hover: #14532D;
       --border: #E5E7EB;
       --shadow-color: rgba(17, 24, 39, 0.12);
+      --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 26px -14px rgba(17, 24, 39, 0.09);
+      --shadow-lift: 0 6px 16px -6px rgba(17, 24, 39, 0.07), 0 22px 44px -18px rgba(22, 101, 52, 0.14);
       --wood-light: #C68642;
       --wood-mid: #8D5524;
       --wood-dark: #4B2E16;
       --ring-light: #DDA35D;
       --ring-mid: #9D622D;
       --ring-dark: #5B3719;
-      --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --radius-sm: 6px;
@@ -106,16 +106,19 @@
 
     h1,
     h2,
-    h3 {
+    h3,
+    h4 {
       margin: 0;
       font-family: var(--font-display);
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
+      line-height: 1.14;
+      letter-spacing: -0.028em;
+      text-wrap: balance;
     }
 
     p {
       margin: 0;
+      text-wrap: pretty;
     }
 
     a {
@@ -162,60 +165,68 @@
       justify-content: center;
       gap: 0.5rem;
       min-height: 46px;
-      padding: 0.75rem 1.35rem;
-      border-radius: var(--radius-sm);
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.9375rem;
       text-decoration: none;
       border: 1.5px solid transparent;
-      transition: transform 0.25s var(--ease-out), background-color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+      transition: transform 0.22s var(--ease-out), background-color 0.22s var(--ease-out), border-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
     }
 
     .btn:hover {
       transform: translateY(-2px);
     }
 
+    .btn:active {
+      transform: translateY(0) scale(0.985);
+    }
+
     .btn--primary {
       background: var(--green);
       color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08), 0 8px 18px -8px rgba(22, 101, 52, 0.45);
     }
 
     .btn--primary:hover {
       background: var(--green-hover);
+      box-shadow: 0 4px 12px rgba(22, 101, 52, 0.28);
     }
 
     .btn--secondary {
       border-color: var(--border);
-      background: var(--surface);
+      background: var(--surface-elevated);
       color: var(--ink);
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
     }
 
     .btn--secondary:hover {
-      border-color: var(--amber);
+      border-color: color-mix(in srgb, var(--green) 40%, var(--border));
+      background: var(--surface);
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
-      font-size: 0.78rem;
+      gap: 0.6rem;
+      font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--amber-ink);
+      letter-spacing: 0.12em;
+      color: var(--green);
     }
 
     .section-head .eyebrow::after {
       content: "";
-      width: 28px;
+      width: 24px;
       height: 2px;
       border-radius: 2px;
-      background: var(--amber);
+      background: color-mix(in srgb, var(--green) 45%, transparent);
       transform-origin: left center;
       transition: transform 0.7s var(--ease-out) 0.15s;
     }
 
-    .js .section-head:not(.is-visible) .eyebrow::after {
+    .js .reveal:not(.is-visible) .eyebrow::after {
       transform: scaleX(0);
     }
 
@@ -262,29 +273,45 @@
       transform: none;
     }
 
-    .about-stat:nth-child(1) { --reveal-delay: 80ms; }
-    .about-stat:nth-child(2) { --reveal-delay: 170ms; }
-    .about-stat:nth-child(3) { --reveal-delay: 260ms; }
+    .about-stat:nth-child(1) {
+      --reveal-delay: 80ms;
+    }
+
+    .about-stat:nth-child(2) {
+      --reveal-delay: 170ms;
+    }
+
+    .about-stat:nth-child(3) {
+      --reveal-delay: 260ms;
+    }
 
     .species-card:nth-child(2),
     .why-card:nth-child(2),
     .leadership-grid .leader-card:nth-child(2),
-    .branches-grid .branch-card:nth-child(2) { --reveal-delay: 90ms; }
+    .branches-grid .branch-card:nth-child(2) {
+      --reveal-delay: 90ms;
+    }
 
     .species-card:nth-child(3),
     .why-card:nth-child(3),
     .leadership-grid .leader-card:nth-child(3),
-    .branches-grid .branch-card:nth-child(3) { --reveal-delay: 180ms; }
+    .branches-grid .branch-card:nth-child(3) {
+      --reveal-delay: 180ms;
+    }
 
     .species-card:nth-child(4),
     .why-card:nth-child(4),
     .leadership-grid .leader-card:nth-child(4),
-    .branches-grid .branch-card:nth-child(4) { --reveal-delay: 270ms; }
+    .branches-grid .branch-card:nth-child(4) {
+      --reveal-delay: 270ms;
+    }
 
     .why-card.reveal.is-visible:hover,
     .leader-card.reveal.is-visible:hover,
     .branch-card.reveal.is-visible:hover {
       transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--green) 30%, var(--border));
+      box-shadow: var(--shadow-lift);
       transition-duration: 0.28s;
       transition-delay: 0ms;
     }
@@ -374,7 +401,7 @@
       bottom: -2px;
       height: 2px;
       border-radius: 2px;
-      background: var(--amber);
+      background: var(--green);
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.3s var(--ease-out);
@@ -403,7 +430,7 @@
       right: 0;
       height: 3px;
       z-index: 120;
-      background: var(--amber);
+      background: var(--green);
       transform-origin: left center;
       transform: scaleX(var(--scroll-progress));
       pointer-events: none;
@@ -425,8 +452,21 @@
       min-height: calc(100svh - var(--nav-h));
       display: grid;
       align-items: center;
-      padding-block: clamp(2rem, 5vh, 4rem);
+      padding-block: clamp(2.5rem, 6vh, 4.5rem);
       overflow: clip;
+    }
+
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(#D1D5DB 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.45;
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 42%, #000 35%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .hero-glow {
@@ -435,7 +475,7 @@
       width: min(620px, 90vw);
       aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle, color-mix(in srgb, var(--green) 11%, transparent) 0%, transparent 68%);
+      background: radial-gradient(circle, color-mix(in srgb, var(--green) 9%, transparent) 0%, transparent 68%);
       pointer-events: none;
       z-index: 0;
     }
@@ -464,7 +504,16 @@
 
     .hero-copy {
       display: grid;
-      gap: 1.15rem;
+      gap: 1.2rem;
+    }
+
+    .hero-copy .eyebrow {
+      justify-self: start;
+      padding: 0.34rem 0.85rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--green) 8%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--green) 18%, var(--border));
+      letter-spacing: 0.08em;
     }
 
     .hero-copy h1 {
@@ -474,7 +523,8 @@
     .hero-lead {
       max-width: 34rem;
       color: var(--ink-muted);
-      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      font-size: clamp(1.02rem, 1.45vw, 1.15rem);
+      line-height: 1.6;
     }
 
     .hero-actions {
@@ -487,10 +537,26 @@
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem 1.5rem;
-      font-size: 0.88rem;
+      gap: 0.65rem 1.4rem;
+      font-size: 0.86rem;
+      font-weight: 500;
       color: var(--ink-muted);
-      padding-top: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-meta span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
     }
 
     .hero-stage {
@@ -680,6 +746,7 @@
     }
 
     @keyframes hero-float {
+
       0%,
       100% {
         transform: translate3d(0, 0, 0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
@@ -730,21 +797,23 @@
     }
 
     .about-stat {
-      padding: 1rem 1.2rem;
+      padding: 1.1rem 1.25rem;
       border-radius: var(--radius-md);
       background: var(--surface-elevated);
       border: 1px solid var(--border);
+      border-left: 3px solid var(--green);
+      box-shadow: var(--shadow-card);
     }
 
     .about-stat strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 1.28rem;
-      color: var(--amber-ink);
+      font-size: 1.12rem;
+      color: var(--ink);
     }
 
     .about-stat span {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--ink-muted);
     }
 
@@ -752,8 +821,10 @@
       overflow: hidden;
       border-block: 1px solid var(--border);
       background: var(--bg);
-      padding-block: 0.85rem;
-      margin-bottom: 2.25rem;
+      padding-block: 0.9rem;
+      margin-bottom: 2.5rem;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     }
 
     .marquee-track {
@@ -823,29 +894,33 @@
 
     .species-card {
       display: grid;
-      gap: 0.85rem;
+      gap: 0.8rem;
       padding: 1.15rem;
-      border-radius: var(--radius-md);
+      border-radius: 14px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
       transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-      transition: transform 0.28s var(--ease-out), opacity 0.6s var(--ease-out);
+      transition: transform 0.28s var(--ease-out), opacity 0.6s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
       will-change: transform;
     }
 
     .js .species-card.reveal.is-visible {
       transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-      transition: transform 0.28s var(--ease-out), opacity 0.6s var(--ease-out);
+      transition: transform 0.28s var(--ease-out), opacity 0.6s var(--ease-out), box-shadow 0.28s var(--ease-out), border-color 0.28s var(--ease-out);
     }
 
     .js .species-card.reveal.is-visible:hover {
       transition-delay: 0ms;
+      border-color: color-mix(in srgb, var(--green) 32%, var(--border));
+      box-shadow: var(--shadow-lift);
     }
 
     .swatch {
-      height: 88px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(35, 23, 16, 0.2);
+      height: 102px;
+      border-radius: 10px;
+      border: 1px solid rgba(35, 23, 16, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -16px 24px -16px rgba(0, 0, 0, 0.22);
     }
 
     .swatch--saag {
@@ -880,24 +955,31 @@
     }
 
     .species-tag {
-      font-size: 0.76rem;
+      justify-self: start;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--amber-ink);
+      color: var(--ink-muted);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
 
     .species-card p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--ink-muted);
     }
 
     .plywood-bar {
-      margin-top: 1.25rem;
-      padding: 1.15rem 1.35rem;
-      border-radius: var(--radius-md);
+      margin-top: 1.35rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 14px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -930,45 +1012,56 @@
     /* === WHY CHOOSE US === */
     .why-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      counter-reset: why-idx;
     }
 
     .why-card {
+      position: relative;
       display: grid;
-      gap: 0.75rem;
+      gap: 0.85rem;
       align-content: start;
-      padding: 1.35rem;
-      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      border-radius: 16px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      counter-increment: why-idx;
+    }
+
+    .why-card::after {
+      content: "0" counter(why-idx);
+      position: absolute;
+      top: 1.45rem;
+      right: 1.55rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #9CA3AF;
     }
 
     .why-icon {
-      width: 32px;
-      height: 32px;
-      padding: 5px;
-      border-radius: var(--radius-sm);
-      background: color-mix(in srgb, var(--green) 14%, transparent);
+      width: 40px;
+      height: 40px;
+      padding: 8px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--green) 10%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--green) 16%, transparent);
       color: var(--green);
     }
 
     .why-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.16rem;
     }
 
     .why-card p {
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       color: var(--ink-muted);
     }
 
-    @media (max-width: 1024px) {
-      .why-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .why-grid {
         grid-template-columns: 1fr;
       }
@@ -1059,10 +1152,11 @@
     }
 
     .process-step {
-      padding: 1rem 1.15rem;
+      padding: 1.05rem 1.25rem;
+      border: 1px solid transparent;
       border-left: 3px solid var(--border);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
+      border-radius: var(--radius-md);
+      transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out), background-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
     }
 
     .js .process-step {
@@ -1071,8 +1165,10 @@
 
     .js .process-step.is-active {
       color: var(--ink);
-      border-left-color: var(--amber);
+      border-color: var(--border);
+      border-left-color: var(--green);
       background: var(--surface-elevated);
+      box-shadow: var(--shadow-card);
     }
 
     .process-step h3 {
@@ -1179,41 +1275,53 @@
 
     .leader-card {
       display: grid;
-      gap: 0.7rem;
+      gap: 0.75rem;
       justify-items: center;
       align-content: start;
       text-align: center;
-      padding: 1.5rem 1.35rem;
-      border-radius: var(--radius-md);
+      padding: 1.65rem 1.4rem;
+      border-radius: 16px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
     }
 
     .leader-card--lead {
-      width: min(390px, 100%);
+      width: min(420px, 100%);
       margin-inline: auto;
-      padding: 1.75rem 1.5rem;
-      background: var(--surface);
+      padding: 2rem 1.75rem;
+      background: var(--surface-elevated);
+      border-color: color-mix(in srgb, var(--green) 24%, var(--border));
+      box-shadow: var(--shadow-lift);
     }
 
     .leadership-branch {
+      position: relative;
       display: grid;
       justify-items: center;
       gap: 0.35rem;
-      margin-block: 1.45rem 1.3rem;
+      margin-block: 1.5rem 1.4rem;
       text-align: center;
     }
 
+    .leadership-branch::before {
+      content: "";
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      margin-bottom: 0.15rem;
+    }
+
     .leadership-branch svg {
-      width: 26px;
-      height: 26px;
-      color: var(--amber-ink);
+      width: 24px;
+      height: 24px;
+      color: var(--green);
     }
 
     .branch-title {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.94rem;
       color: var(--ink);
     }
 
@@ -1226,20 +1334,20 @@
       place-items: center;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       letter-spacing: 0.04em;
       color: #FFFFFF;
-      border: 3px solid var(--amber);
-      background:
-        repeating-radial-gradient(circle at 46% 44%,
-          var(--ring-mid) 0 4px,
-          var(--ring-dark) 4px 8px);
+      border: 2px solid var(--surface-elevated);
+      background: linear-gradient(145deg, #166534, #0F3E22);
+      box-shadow: 0 0 0 1px var(--border), 0 8px 18px -8px rgba(22, 101, 52, 0.35);
       flex: none;
     }
 
     .leader-card--lead .leader-avatar {
-      width: 96px;
-      height: 96px;
+      width: 104px;
+      height: 104px;
+      border: 3px solid var(--surface-elevated);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--green) 35%, var(--border)), 0 12px 28px -12px rgba(17, 24, 39, 0.25);
       font-size: 1.35rem;
     }
 
@@ -1256,11 +1364,11 @@
     }
 
     .leader-role {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
-      color: var(--amber-ink);
+      color: var(--green);
     }
 
     .leader-info h3 {
@@ -1298,29 +1406,31 @@
       display: grid;
       gap: 0.9rem;
       align-content: start;
-      padding: 1.2rem;
-      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      border-radius: 16px;
       background: var(--surface-elevated);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
     }
 
     .branch-card--hq {
-      border-color: color-mix(in srgb, var(--amber) 45%, var(--border));
+      border-color: color-mix(in srgb, var(--green) 35%, var(--border));
+      border-top: 3px solid var(--green);
     }
 
     .branch-media {
       position: relative;
       aspect-ratio: 16 / 9;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: linear-gradient(135deg, color-mix(in srgb, var(--wood-light) 18%, var(--surface)), color-mix(in srgb, var(--green) 14%, var(--surface)));
+      background: linear-gradient(145deg, #F9FBFA, #EDF3EF);
     }
 
     .branch-media svg {
       width: 100%;
       height: 100%;
-      color: var(--ink);
+      color: var(--green);
     }
 
     .branch-badge {
@@ -1331,12 +1441,14 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      background: color-mix(in srgb, var(--amber) 14%, transparent);
-      color: var(--amber-ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
     }
 
     .branch-card--hq .branch-badge {
-      background: color-mix(in srgb, var(--green) 16%, transparent);
+      background: color-mix(in srgb, var(--green) 12%, var(--surface));
+      border-color: color-mix(in srgb, var(--green) 24%, transparent);
       color: var(--green);
     }
 
@@ -1362,16 +1474,36 @@
     }
 
     /* === FAQ === */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+
+    .faq-aside {
+      display: grid;
+      gap: 1.25rem;
+      justify-items: start;
+    }
+
+    .faq-aside .section-head {
+      margin-bottom: 0;
+    }
+
     .faq-list {
       display: grid;
-      gap: 0.75rem;
-      max-width: 52rem;
+      border-top: 1px solid var(--border);
     }
 
     .faq-item {
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      transition: background-color 0.2s var(--ease-out);
+    }
+
+    .faq-item:hover {
+      background: color-mix(in srgb, var(--surface) 60%, var(--bg));
     }
 
     .faq-item summary {
@@ -1380,9 +1512,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 1.05rem 1.25rem;
+      padding: 1.15rem 0.35rem;
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 1rem;
+      color: var(--ink);
       cursor: pointer;
     }
 
@@ -1403,9 +1536,15 @@
     }
 
     .faq-item p {
-      padding: 0 1.25rem 1.1rem;
-      font-size: 0.93rem;
+      padding: 0 0.35rem 1.2rem;
+      font-size: 0.94rem;
       color: var(--ink-muted);
+    }
+
+    @media (max-width: 860px) {
+      .faq-layout {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* === CONTACT US & FOOTER === */
@@ -1413,12 +1552,14 @@
       position: relative;
       overflow: hidden;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-      gap: 2rem;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2.25rem;
+      align-items: center;
       padding: clamp(1.75rem, 5vw, 3.25rem);
-      border-radius: var(--radius-lg);
+      border-radius: 22px;
       background: var(--surface);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
     }
 
     .contact-copy {
@@ -1431,6 +1572,10 @@
 
     .contact-copy h2 {
       font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+    }
+
+    .contact-copy p {
+      color: var(--ink-muted);
     }
 
     .contact-actions {
@@ -1448,22 +1593,36 @@
       position: relative;
       z-index: 1;
       display: grid;
-      gap: 0.85rem;
-      align-content: center;
-      font-size: 0.95rem;
+      gap: 1rem;
+      padding: 1.45rem;
+      border-radius: 16px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      font-size: 0.94rem;
     }
 
     .contact-details dt {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--amber-ink);
+      color: var(--green);
     }
 
     .contact-details dd {
-      margin: 0.15rem 0 0;
+      margin: 0.2rem 0 0;
       color: var(--ink);
+    }
+
+    .contact-details dd a {
+      color: var(--green);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-details dd a:hover {
+      text-decoration: underline;
     }
 
     .endgrain-ornament {
@@ -1473,7 +1632,7 @@
       width: 240px;
       height: 240px;
       border-radius: 50%;
-      opacity: 0.22;
+      opacity: 0.12;
       pointer-events: none;
       background: repeating-radial-gradient(circle at 46% 48%,
           var(--ring-light) 0 4px,
@@ -1773,7 +1932,8 @@
                 <circle cx="332" cy="92" r="25" fill="none" stroke="#5B3719" stroke-width="2" />
                 <circle cx="332" cy="92" r="15" fill="none" stroke="#9D622D" stroke-width="2" />
                 <circle cx="332" cy="92" r="6" fill="#5B3719" />
-                <path d="M332 28v12M332 144v12M268 92h12M384 92h12" stroke="#166534" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M332 28v12M332 144v12M268 92h12M384 92h12" stroke="#166534" stroke-width="1.6"
+                  stroke-linecap="round" />
               </svg>
               <div class="hero-float-tag">
                 <span class="hero-float-dot"></span>
@@ -1782,7 +1942,8 @@
             </div>
             <div class="hero-bento-row">
               <div class="hero-bento-card">
-                <svg class="hero-bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="hero-bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 7 7 21l-4-4L17 3z" />
                   <path d="m14 6 4 4M11 9l2 2M8 12l2 2" />
                 </svg>
@@ -1792,7 +1953,8 @@
                 </div>
               </div>
               <div class="hero-bento-card">
-                <svg class="hero-bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="hero-bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
                   <path d="M15 18H9" />
                   <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
@@ -1815,7 +1977,8 @@
         <div class="about-copy">
           <p class="eyebrow">About Us</p>
           <h2 id="about-title">Rooted in Unad. Built for lasting structures.</h2>
-          <p data-placeholder="client">Family-led timber yard in Unad, Mehsana supplying graded hardwood and plywood to builders, carpenters, and homeowners.</p>
+          <p data-placeholder="client">Family-led timber yard in Unad, Mehsana supplying graded hardwood and plywood to
+            builders, carpenters, and homeowners.</p>
         </div>
         <div class="about-stats">
           <div class="about-stat">
@@ -1987,13 +2150,13 @@
         <article class="leader-card leader-card--lead reveal">
           <div class="leader-avatar">
             <img class="leader-photo" src="images/dada.jpeg"
-              alt="Mr. Virjibhai Devjibhai Nakrani, Founder &amp; Chairman"
-              width="96" height="96" loading="lazy" decoding="async">
+              alt="Mr. Virjibhai Devjibhai Nakrani, Founder &amp; Chairman" width="96" height="96" loading="lazy"
+              decoding="async">
           </div>
           <div class="leader-info">
             <span class="leader-role">Founder &amp; Chairman</span>
             <h3>Mr. Virjibhai Devjibhai Nakrani</h3>
-            <p>Father &amp; Founder.</p>
+            <p>Founder</p>
           </div>
         </article>
 
@@ -2054,13 +2217,16 @@
         <div class="branches-grid">
           <article class="branch-card branch-card--hq reveal">
             <div class="branch-media">
-              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
-                <path d="M24 146h272" opacity="0.35"/>
-                <path d="M44 146V78l116-42 116 42v68"/>
-                <path d="M84 146V94h152v52" stroke="var(--amber)"/>
-                <path d="M134 146v-36h52v36"/>
-                <circle cx="64" cy="126" r="10" stroke="var(--wood-mid)"/><circle cx="64" cy="126" r="4" stroke="var(--wood-mid)"/>
-                <circle cx="256" cy="126" r="10" stroke="var(--wood-mid)"/><circle cx="256" cy="126" r="4" stroke="var(--wood-mid)"/>
+              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
+                <path d="M24 146h272" opacity="0.35" />
+                <path d="M44 146V78l116-42 116 42v68" />
+                <path d="M84 146V94h152v52" stroke="var(--amber)" />
+                <path d="M134 146v-36h52v36" />
+                <circle cx="64" cy="126" r="10" stroke="var(--wood-mid)" />
+                <circle cx="64" cy="126" r="4" stroke="var(--wood-mid)" />
+                <circle cx="256" cy="126" r="10" stroke="var(--wood-mid)" />
+                <circle cx="256" cy="126" r="4" stroke="var(--wood-mid)" />
               </svg>
             </div>
             <span class="branch-badge">Main Branch · Headquarter</span>
@@ -2072,12 +2238,13 @@
 
           <article class="branch-card reveal">
             <div class="branch-media">
-              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
-                <path d="M24 146h272" opacity="0.35"/>
-                <path d="M46 146V82l74-30 74 30v64"/>
-                <path d="M194 94h80v52" stroke="var(--amber)"/>
-                <path d="M68 132h94M68 118h94M68 104h94" stroke="var(--wood-mid)"/>
-                <rect x="214" y="112" width="40" height="34"/>
+              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
+                <path d="M24 146h272" opacity="0.35" />
+                <path d="M46 146V82l74-30 74 30v64" />
+                <path d="M194 94h80v52" stroke="var(--amber)" />
+                <path d="M68 132h94M68 118h94M68 104h94" stroke="var(--wood-mid)" />
+                <rect x="214" y="112" width="40" height="34" />
               </svg>
             </div>
             <span class="branch-badge">Branch</span>
@@ -2089,12 +2256,13 @@
 
           <article class="branch-card reveal">
             <div class="branch-media">
-              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
-                <path d="M24 146h272" opacity="0.35"/>
-                <path d="M44 146V74l58-24v24l58-24v24l58-24v96h58V92h-58"/>
-                <circle cx="102" cy="116" r="16" stroke="var(--amber)"/>
-                <circle cx="102" cy="116" r="5" stroke="var(--amber)"/>
-                <path d="M148 132h94M148 118h94" stroke="var(--wood-mid)"/>
+              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
+                <path d="M24 146h272" opacity="0.35" />
+                <path d="M44 146V74l58-24v24l58-24v24l58-24v96h58V92h-58" />
+                <circle cx="102" cy="116" r="16" stroke="var(--amber)" />
+                <circle cx="102" cy="116" r="5" stroke="var(--amber)" />
+                <path d="M148 132h94M148 118h94" stroke="var(--wood-mid)" />
               </svg>
             </div>
             <span class="branch-badge">Sawmilling Branch</span>
@@ -2106,13 +2274,14 @@
 
           <article class="branch-card reveal">
             <div class="branch-media">
-              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
-                <path d="M24 146h272" opacity="0.35"/>
-                <path d="M44 146V68h232v78"/>
-                <path d="M44 88h232" stroke="var(--amber)"/>
-                <rect x="70" y="102" width="64" height="44"/>
-                <rect x="186" y="102" width="64" height="44"/>
-                <path d="M148 134h24M148 122h24M148 110h24" stroke="var(--wood-mid)"/>
+              <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true" data-placeholder="client">
+                <path d="M24 146h272" opacity="0.35" />
+                <path d="M44 146V68h232v78" />
+                <path d="M44 88h232" stroke="var(--amber)" />
+                <rect x="70" y="102" width="64" height="44" />
+                <rect x="186" y="102" width="64" height="44" />
+                <path d="M148 134h24M148 122h24M148 110h24" stroke="var(--wood-mid)" />
               </svg>
             </div>
             <span class="branch-badge">Industrial Branch</span>
@@ -2126,44 +2295,68 @@
     </section>
 
     <section id="faq" class="band" aria-labelledby="faq-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">FAQ</p>
-          <h2 id="faq-title">Quick answers before you order.</h2>
+      <div class="container faq-layout">
+        <div class="faq-aside reveal">
+          <div class="section-head">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Quick answers before you order.</h2>
+            <p>Everything you need to know about stock grades, custom mill sizing, and site transport.</p>
+          </div>
+          <a class="btn btn--secondary"
+            href="https://wa.me/919099140006?text=Hello%20Shreeji%20Timber%20Mart%2C%20I%20have%20a%20question%20about%20a%20timber%20order."
+            target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
         </div>
         <div class="faq-list">
           <details class="faq-item reveal">
             <summary>
               <span>What timber species and wood sheets do you supply?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </summary>
-            <p>We stock seasoned Saag (Indian Teak), Neem, Babul, and Mango timber alongside MR, BWR, and shuttering wood sheets.</p>
+            <p>We stock seasoned Saag (Indian Teak), Neem, Babul, and Mango timber alongside MR, BWR, and shuttering
+              wood sheets.</p>
           </details>
           <details class="faq-item reveal">
             <summary>
               <span>Do you saw timber to custom measurements?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </summary>
-            <p>Yes. Share your beam, batten, chowkhat, or sheet size list and our sawmill cuts it accurately before dispatch.</p>
+            <p>Yes. Share your beam, batten, chowkhat, or sheet size list and our sawmill cuts it accurately before
+              dispatch.</p>
           </details>
           <details class="faq-item reveal">
             <summary>
               <span>Do you offer site transport for orders?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </summary>
-            <p>Yes. Our yard transport delivers single frames to bulk site loads by tempo, tractor, and truck across Mehsana and Gujarat.</p>
+            <p>Yes. Our yard transport delivers single frames to bulk site loads by tempo, tractor, and truck across
+              Mehsana and Gujarat.</p>
           </details>
           <details class="faq-item reveal">
             <summary>
               <span>What are your working hours and weekly holiday?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </summary>
             <p>We are open Monday to Sunday, 8:30 AM to 7:00 PM. Thursday is our weekly holiday (closed).</p>
           </details>
           <details class="faq-item reveal">
             <summary>
               <span>How do I get a quick quote?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </summary>
             <p>Call +91 90991 40006, send your measurement list on WhatsApp, or visit our Unad headquarters.</p>
           </details>
@@ -2249,7 +2442,8 @@
     target="_blank" rel="noopener noreferrer" aria-label="Chat with Shreeji Timber Mart owner on WhatsApp"
     title="Chat on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.4 21.6l4.72-1.13A9.92 9.92 0 1 0 12.04 2Zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.37-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.26-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.08.17-.19.74-.86.94-1.16.2-.29.4-.24.67-.14.27.1 1.74.82 2.04.97.3.15.5.22.57.34.08.12.08.7-.16 1.38Z" />
+      <path
+        d="M12.04 2a9.9 9.9 0 0 0-8.48 15.02L2.4 21.6l4.72-1.13A9.92 9.92 0 1 0 12.04 2Zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.37-.5.07-1.13.1-1.82-.12-.42-.14-.96-.32-1.65-.62-2.9-1.26-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.59.82 2.02.9 2.17.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.08.17-.19.74-.86.94-1.16.2-.29.4-.24.67-.14.27.1 1.74.82 2.04.97.3.15.5.22.57.34.08.12.08.7-.16 1.38Z" />
     </svg>
   </a>
 
